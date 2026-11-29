@@ -30,7 +30,7 @@ final class Status {
 	public static function group( $code, $error = '' ) {
 		$code  = (int) $code;
 		$error = (string) $error;
-		if ( 'timeout' === $error ) {
+		if ( 'timeout' === $error || 'blocked' === $error || 'other' === $error ) {
 			return self::GROUP_UNVERIFIED;
 		}
 		if ( 'dns' === $error || 'refused' === $error ) {
@@ -74,6 +74,9 @@ final class Status {
 		}
 		if ( false !== strpos( $hay, 'connection refused' ) || false !== strpos( $hay, 'cURL error 7' ) ) {
 			return 'refused';
+		}
+		if ( false !== strpos( $hay, 'http_request_not_executed' ) || false !== strpos( $hay, 'user has been restricted' ) || false !== strpos( $hay, 'local' ) || false !== strpos( $hay, 'private' ) ) {
+			return 'blocked';
 		}
 		return 'other';
 	}

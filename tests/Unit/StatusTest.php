@@ -37,6 +37,8 @@ final class StatusTest extends TestCase {
 			'dns'     => array( 0, 'dns', Status::GROUP_BROKEN ),
 			'refused' => array( 0, 'refused', Status::GROUP_BROKEN ),
 			'timeout' => array( 0, 'timeout', Status::GROUP_UNVERIFIED ),
+			'blocked' => array( 0, 'blocked', Status::GROUP_UNVERIFIED ),
+			'other'   => array( 0, 'other', Status::GROUP_UNVERIFIED ),
 		);
 	}
 
@@ -70,5 +72,12 @@ final class StatusTest extends TestCase {
 	 */
 	public function test_error_kind_refused() {
 		$this->assertSame( 'refused', Status::error_kind( 'http_request_failed', 'cURL error 7: Failed to connect: Connection refused' ) );
+	}
+
+	/**
+	 * @return void
+	 */
+	public function test_error_kind_blocked_loopback() {
+		$this->assertSame( 'blocked', Status::error_kind( 'http_request_not_executed', 'User has been restricted from making this request because it is a local address.' ) );
 	}
 }

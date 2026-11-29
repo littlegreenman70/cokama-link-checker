@@ -9,7 +9,7 @@ msgstr ""
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T19:07:03+00:00\n"
+"POT-Creation-Date: 2026-11-29T19:25:02+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: iworksie-link-checker\n"
@@ -288,30 +288,30 @@ msgstr ""
 msgid "Next weekly scan: %s"
 msgstr ""
 
-#: src/Support/Status.php:90
+#: src/Support/Status.php:93
 msgid "OK"
 msgstr ""
 
-#: src/Support/Status.php:92
+#: src/Support/Status.php:95
 msgid "Broken"
 msgstr ""
 
-#: src/Support/Status.php:94
+#: src/Support/Status.php:97
 msgid "Server error"
 msgstr ""
 
-#: src/Support/Status.php:96
+#: src/Support/Status.php:99
 msgid "Couldn't verify"
 msgstr ""
 
-#: src/Support/Status.php:98
+#: src/Support/Status.php:101
 msgid "Redirected"
 msgstr ""
 
-#: src/Support/Status.php:100
+#: src/Support/Status.php:103
 msgid "Ignored"
 msgstr ""
 
-#: src/Support/Status.php:102
+#: src/Support/Status.php:105
 msgid "Not checked yet"
 msgstr ""

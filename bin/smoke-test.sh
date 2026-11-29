@@ -68,7 +68,7 @@ docker exec "$WP" chown -R www-data:www-data /var/www/html/wp-content/plugins
 if wp plugin activate iworksie-link-checker >/dev/null; then pass "activates"; else fail "activate"; fi
 if [ "$(wp plugin get iworksie-link-checker --field=version)" = "1.0.0" ]; then pass "version 1.0.0"; else fail "version"; fi
 
-TABLE="$(wp db query "SHOW TABLES LIKE 'wp_iwielc_links'" --skip-column-names)"
+TABLE="$(wp eval 'global $wpdb; echo (string) $wpdb->get_var( $wpdb->prepare( "SHOW TABLES LIKE %s", $wpdb->prefix . "iwielc_links" ) );')"
 if [ -n "$TABLE" ]; then pass "creates links table"; else fail "links table missing"; fi
 
 IP="$(docker inspect -f "{{(index .NetworkSettings.Networks \"$NET\").IPAddress}}" "$WP")"
@@ -96,7 +96,7 @@ fi
 wp plugin deactivate iworksie-link-checker >/dev/null
 wp plugin uninstall iworksie-link-checker >/dev/null
 LEFT="$(wp option list --search='iwielc*' --format=count)"
-GONE="$(wp db query "SHOW TABLES LIKE 'wp_iwielc_links'" --skip-column-names || true)"
+GONE="$(wp eval 'global $wpdb; echo (string) $wpdb->get_var( $wpdb->prepare( "SHOW TABLES LIKE %s", $wpdb->prefix . "iwielc_links" ) );')"
 if [ "$LEFT" = "0" ] && [ -z "$GONE" ]; then pass "uninstall removes options and table"; else fail "uninstall leftover options=$LEFT table=$GONE"; fi
 
 echo "   Result: $FAILS failure(s)"

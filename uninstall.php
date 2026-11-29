@@ -51,10 +51,8 @@ if ( is_array( $iwielc_transients ) ) {
 	}
 }
 
-$iwielc_table = $wpdb->prefix . 'iwielc_links';
-$iwielc_table = str_replace( '`', '', $iwielc_table );
 // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- uninstall drops only this plugin's table.
-$wpdb->query( "DROP TABLE IF EXISTS `{$iwielc_table}`" );
+$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}iwielc_links" );
 
 if ( is_multisite() ) {
 	// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching

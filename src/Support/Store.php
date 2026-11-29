@@ -76,7 +76,7 @@ final class Store {
 		$otype    = isset( $row['object_type'] ) ? sanitize_key( (string) $row['object_type'] ) : 'post';
 		$existing = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin table.
 			$wpdb->prepare(
-				"SELECT id, last_checked, status_group, status_code, previous_status, ignored FROM {$table} WHERE post_id = %d AND url_hash = %s LIMIT 1", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table from prefix.
+				"SELECT id, last_checked, status_group, status_code, previous_status, ignored FROM {$wpdb->prefix}iwielc_links WHERE post_id = %d AND url_hash = %s LIMIT 1", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table from prefix.
 				$post_id,
 				$hash
 			),
@@ -121,11 +121,10 @@ final class Store {
 	 */
 	public static function prune_vanished( $scan_id ) {
 		global $wpdb;
-		$table = self::table();
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 		return (int) $wpdb->query(
 			$wpdb->prepare(
-				"DELETE FROM {$table} WHERE scan_id <> %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table from prefix.
+				"DELETE FROM {$wpdb->prefix}iwielc_links WHERE scan_id <> %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table from prefix.
 				$scan_id
 			)
 		);
@@ -143,7 +142,7 @@ final class Store {
 		$table = self::table();
 		$row   = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
-				"SELECT status_group FROM {$table} WHERE id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				"SELECT status_group FROM {$wpdb->prefix}iwielc_links WHERE id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 				$id
 			),
 			ARRAY_A
@@ -173,10 +172,9 @@ final class Store {
 	 */
 	public static function apply_cached_hash( $hash, array $result ) {
 		global $wpdb;
-		$table = self::table();
-		$ids   = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$ids = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
-				"SELECT id FROM {$table} WHERE url_hash = %s AND ignored = 0 AND status_group = %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				"SELECT id FROM {$wpdb->prefix}iwielc_links WHERE url_hash = %s AND ignored = 0 AND status_group = %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 				$hash,
 				Status::GROUP_UNCHECKED
 			)
@@ -197,10 +195,9 @@ final class Store {
 	 */
 	public static function unchecked( $limit = 50 ) {
 		global $wpdb;
-		$table = self::table();
-		$rows  = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
-				"SELECT id, url, url_hash FROM {$table} WHERE ignored = 0 AND status_group = %s ORDER BY id ASC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				"SELECT id, url, url_hash FROM {$wpdb->prefix}iwielc_links WHERE ignored = 0 AND status_group = %s ORDER BY id ASC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 				Status::GROUP_UNCHECKED,
 				(int) $limit
 			),
@@ -214,10 +211,9 @@ final class Store {
 	 */
 	public static function unchecked_count() {
 		global $wpdb;
-		$table = self::table();
 		return (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$table} WHERE ignored = 0 AND status_group = %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				"SELECT COUNT(*) FROM {$wpdb->prefix}iwielc_links WHERE ignored = 0 AND status_group = %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 				Status::GROUP_UNCHECKED
 			)
 		);
@@ -249,39 +245,31 @@ final class Store {
 	 */
 	public static function query( array $args ) {
 		global $wpdb;
-		$table  = self::table();
-		$where  = array( '1=1' );
-		$params = array();
-		$group  = isset( $args['status_group'] ) ? sanitize_key( (string) $args['status_group'] ) : '';
-		if ( '' !== $group && 'all' !== $group ) {
-			if ( Status::GROUP_IGNORED === $group ) {
-				$where[] = 'ignored = 1';
-			} else {
-				$where[]  = 'ignored = 0 AND status_group = %s';
-				$params[] = $group;
-			}
-		} elseif ( Status::GROUP_IGNORED !== $group ) {
-			$where[] = 'ignored = 0';
-		}
-		$search = isset( $args['s'] ) ? (string) $args['s'] : '';
-		if ( '' !== $search ) {
-			$like     = '%' . $wpdb->esc_like( $search ) . '%';
-			$where[]  = '(url LIKE %s OR anchor_text LIKE %s)';
-			$params[] = $like;
-			$params[] = $like;
-		}
-		$sql = 'SELECT * FROM ' . $table . ' WHERE ' . implode( ' AND ', $where ) . ' ORDER BY id DESC';
-		if ( isset( $args['paged'] ) && isset( $args['per_page'] ) ) {
-			$per      = max( 1, (int) $args['per_page'] );
-			$page     = max( 1, (int) $args['paged'] );
-			$sql     .= ' LIMIT %d OFFSET %d';
-			$params[] = $per;
-			$params[] = ( $page - 1 ) * $per;
-		}
-		if ( $params ) {
-			$sql = $wpdb->prepare( $sql, $params ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared -- built from whitelist.
-		}
-		$rows = $wpdb->get_results( $sql, ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.NotPrepared
+		$group         = isset( $args['status_group'] ) ? sanitize_key( (string) $args['status_group'] ) : 'all';
+		$search        = isset( $args['s'] ) ? (string) $args['s'] : '';
+		$like          = '%' . $wpdb->esc_like( $search ) . '%';
+		$per           = isset( $args['per_page'] ) ? max( 1, (int) $args['per_page'] ) : 5000;
+		$page          = isset( $args['paged'] ) ? max( 1, (int) $args['paged'] ) : 1;
+		$offset        = ( $page - 1 ) * $per;
+		$ignored_group = Status::GROUP_IGNORED;
+		$rows          = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->prepare(
+				"SELECT * FROM {$wpdb->prefix}iwielc_links WHERE ( (%s = 'all' AND ignored = 0) OR (%s = %s AND ignored = 1) OR (%s <> 'all' AND %s <> %s AND ignored = 0 AND status_group = %s) ) AND (%s = '' OR url LIKE %s OR anchor_text LIKE %s) ORDER BY id DESC LIMIT %d OFFSET %d",
+				$group,
+				$group,
+				$ignored_group,
+				$group,
+				$group,
+				$ignored_group,
+				$group,
+				$search,
+				$like,
+				$like,
+				$per,
+				$offset
+			),
+			ARRAY_A
+		);
 		return is_array( $rows ) ? $rows : array();
 	}
 
@@ -291,32 +279,25 @@ final class Store {
 	 */
 	public static function count( array $args ) {
 		global $wpdb;
-		$table  = self::table();
-		$where  = array( '1=1' );
-		$params = array();
-		$group  = isset( $args['status_group'] ) ? sanitize_key( (string) $args['status_group'] ) : '';
-		if ( '' !== $group && 'all' !== $group ) {
-			if ( Status::GROUP_IGNORED === $group ) {
-				$where[] = 'ignored = 1';
-			} else {
-				$where[]  = 'ignored = 0 AND status_group = %s';
-				$params[] = $group;
-			}
-		} elseif ( Status::GROUP_IGNORED !== $group ) {
-			$where[] = 'ignored = 0';
-		}
-		$search = isset( $args['s'] ) ? (string) $args['s'] : '';
-		if ( '' !== $search ) {
-			$like     = '%' . $wpdb->esc_like( $search ) . '%';
-			$where[]  = '(url LIKE %s OR anchor_text LIKE %s)';
-			$params[] = $like;
-			$params[] = $like;
-		}
-		$sql = 'SELECT COUNT(*) FROM ' . $table . ' WHERE ' . implode( ' AND ', $where );
-		if ( $params ) {
-			$sql = $wpdb->prepare( $sql, $params ); // phpcs:ignore WordPress.DB.PreparedSQL.NotPrepared
-		}
-		return (int) $wpdb->get_var( $sql ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.NotPrepared
+		$group         = isset( $args['status_group'] ) ? sanitize_key( (string) $args['status_group'] ) : 'all';
+		$search        = isset( $args['s'] ) ? (string) $args['s'] : '';
+		$like          = '%' . $wpdb->esc_like( $search ) . '%';
+		$ignored_group = Status::GROUP_IGNORED;
+		return (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+			$wpdb->prepare(
+				"SELECT COUNT(*) FROM {$wpdb->prefix}iwielc_links WHERE ( (%s = 'all' AND ignored = 0) OR (%s = %s AND ignored = 1) OR (%s <> 'all' AND %s <> %s AND ignored = 0 AND status_group = %s) ) AND (%s = '' OR url LIKE %s OR anchor_text LIKE %s)",
+				$group,
+				$group,
+				$ignored_group,
+				$group,
+				$group,
+				$ignored_group,
+				$group,
+				$search,
+				$like,
+				$like
+			)
+		);
 	}
 
 	/**
@@ -326,7 +307,6 @@ final class Store {
 	 */
 	public static function group_counts() {
 		global $wpdb;
-		$table  = self::table();
 		$counts = array(
 			'all'                    => 0,
 			Status::GROUP_BROKEN     => 0,
@@ -337,7 +317,7 @@ final class Store {
 			Status::GROUP_UNCHECKED  => 0,
 			Status::GROUP_IGNORED    => 0,
 		);
-		$rows   = $wpdb->get_results( "SELECT status_group, ignored, COUNT(*) AS c FROM {$table} GROUP BY status_group, ignored", ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$rows   = $wpdb->get_results( "SELECT status_group, ignored, COUNT(*) AS c FROM {$wpdb->prefix}iwielc_links GROUP BY status_group, ignored", ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		if ( ! is_array( $rows ) ) {
 			return $counts;
 		}
@@ -362,10 +342,9 @@ final class Store {
 	 */
 	public static function get( $id ) {
 		global $wpdb;
-		$table = self::table();
-		$row   = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+		$row = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
-				"SELECT * FROM {$table} WHERE id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				"SELECT * FROM {$wpdb->prefix}iwielc_links WHERE id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 				$id
 			),
 			ARRAY_A

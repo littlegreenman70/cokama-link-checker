@@ -81,12 +81,13 @@ final class Screens {
 		echo '<p>' . esc_html__( 'Checks links in small batches of five, with a one-second pause between batches, so shared hosting stays happy. It never edits your posts.', 'iworksie-link-checker' ) . '</p>';
 		echo '<p class="iwielc-progress-wrap"><span class="iwielc-progress-label" id="iwielc-progress-label">' . esc_html__( 'Not running.', 'iworksie-link-checker' ) . '</span></p>';
 		echo '<div class="iwielc-progress" role="progressbar" aria-valuemin="0" aria-valuemax="100" aria-valuenow="0" id="iwielc-bar"><span></span></div>';
+		$in_progress = ! empty( $state['phase'] ) && 'done' !== $state['phase'];
 		echo '<p class="iwielc-actions">';
 		echo '<button type="button" class="button button-primary" id="iwielc-start">' . esc_html__( 'Start scan', 'iworksie-link-checker' ) . '</button> ';
 		echo '<button type="button" class="button" id="iwielc-pause" disabled>' . esc_html__( 'Pause', 'iworksie-link-checker' ) . '</button> ';
-		echo '<button type="button" class="button" id="iwielc-resume" disabled>' . esc_html__( 'Resume', 'iworksie-link-checker' ) . '</button>';
+		echo '<button type="button" class="button" id="iwielc-resume"' . ( $in_progress ? '' : ' disabled' ) . '>' . esc_html__( 'Resume', 'iworksie-link-checker' ) . '</button>';
 		echo '</p>';
-		if ( ! empty( $state['phase'] ) && 'done' !== $state['phase'] ) {
+		if ( $in_progress ) {
 			echo '<p class="description">' . esc_html__( 'A scan is already in progress. Resume to continue from where it stopped.', 'iworksie-link-checker' ) . '</p>';
 		}
 	}

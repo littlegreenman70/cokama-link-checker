@@ -12,3 +12,4 @@
 | 2026-11-29 | Tested up to 7.1 | Latest WordPress tag is 7.1.5. |
 | 2026-11-29 | Uninstall integration test asserts the DROP SQL, not SHOW TABLES | WP's PHPUnit harness rewrites `DROP TABLE` to `DROP TEMPORARY TABLE`, so the real table remains in the test DB. Smoke/Docker uninstall is the real drop. |
 | 2026-11-29 | Transport errors that are not DNS, refused or timeout are "Couldn't verify", never Broken | L13: loopback blocked by `wp_safe_remote_*` is a check that could not run, not a 404. |
+| 2026-11-29 | Resume is enabled after a failed Start AJAX call, and on reload if a scan is still in progress | LC10: the user must be able to continue from where it stopped. A failed start must not leave Resume disabled. |

@@ -5,7 +5,13 @@
 - Repo created: https://github.com/littlegreenman70/iworksie-link-checker
 - Branch `claude/iworksie-link-checker-1.0.0` from main (README + LICENSE only on main).
 - Scaffolded from the existing suite plugin layout (composer, Strauss, CI, phpcs, phpstan, phpunit).
-- Built LC1–LC11 in src/. PR #1 opened (not merged). CI green on `a8a496c`.
-- Readme `== External services ==` is a top-level section (was nested under FAQ).
+- Built LC1–LC11. PR #1 opened (not merged).
+- Head after resume/error and status-group fixes: pending push.
+- Readme `== External services ==` is a top-level section.
 - Transport `other`/`blocked` grouped as Couldn't verify (L13), not Broken.
-- Next: lint, test, rebuild zip, Plugin Check, push, finish Playwright (ignore, CSV, error notice).
+- Resume stays available after a failed AJAX start, and on reload if a scan is in progress (LC10).
+- Local: lint/analyse/unit 32 / integration 4 green. Plugin Check on unzipped shipped zip: 0 errors, 0 warnings.
+- Zip SHA-256: `018039f3d2c88320c4d2b6f0afdba8080e218021b2ce33201ec922304f73f136`
+- Installed on www.iworks.new from the zip, version 1.0.0, no `.git`.
+- Playwright screenshots in `~/Downloads/iworks-new-plugins/screens/iworksie-link-checker/`.
+- Next: push, wait for CI green on the final commit, then Stage 1 gate for this plugin.

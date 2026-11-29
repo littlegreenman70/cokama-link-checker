@@ -157,7 +157,7 @@
 				})
 				.fail(function (jqXHR, textStatus) {
 					running = false;
-					setButtons('idle');
+					setButtons('paused');
 					showError(failMessage(jqXHR, textStatus));
 				});
 		});

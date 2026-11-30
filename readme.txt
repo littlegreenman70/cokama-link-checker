@@ -4,7 +4,7 @@ Tags: broken links, link checker, seo, 404, crawl
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.1
+Stable tag: 1.2.19
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -51,11 +51,21 @@ A 401, 403, 429, 999 or a timeout often means the other site blocked the checker
 
 Yes. There is no paid upgrade inside this plugin.
 
+== Screenshots ==
+
+1. Scan running in small batches so shared hosting stays usable.
+2. Results table with broken, redirected and unverified links.
+3. Ignored URLs, which stay out of later scans until you unignore them.
+4. Settings for post types, statuses and the optional weekly scan.
+
 == External services ==
 
-This plugin contacts each URL linked from your content to check it. It sends a HEAD request (and a GET of at most 32 KB if HEAD returns any 4xx or is not useful) with the User-Agent `iWorks.ie Link Checker/1.0.1 (+https://iworks.ie/wp-tools/link-checker/)`. That happens only when you run a scan, when a weekly scan you switched on is running, or when you click Recheck. Nothing is sent to iWorks.
+This plugin contacts each URL linked from your content to check it. It sends a HEAD request (and a GET of at most 32 KB if HEAD returns any 4xx or is not useful) with the User-Agent `iWorks.ie Link Checker/1.2.19 (+https://iworks.ie/wp-tools/link-checker/)`. That happens only when you run a scan, when a weekly scan you switched on is running, or when you click Recheck. Nothing is sent to iWorks.
 
 == Changelog ==
+
+= 1.2.19 =
+* Version aligned with the rest of the iWorks.ie suite. No functional changes.
 
 = 1.0.1 =
 * Each scan re-checks every stored link, so the weekly scan is useful after the first run.
@@ -68,6 +78,9 @@ This plugin contacts each URL linked from your content to check it. It sends a H
 * First public release.
 
 == Upgrade Notice ==
+
+= 1.2.19 =
+Version aligned with the rest of the iWorks.ie suite. No functional changes.
 
 = 1.0.1 =
 Re-checks existing links on every scan, grades redirects by their final status, and upgrades the results table.

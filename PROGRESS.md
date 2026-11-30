@@ -33,3 +33,7 @@
 - 1.0.0 → 1.0.1 upgrade on www.iworks.new: 164 rows kept, UNIQUE `post_url`, `checked_scan_id` added. Version 1.0.1, no `.git`.
 - Playwright screens in `~/Downloads/iworks-new-plugins/screens/iworksie-link-checker/1.0.1/`.
 - Live iworks.ie not touched. PR not merged.
+
+- Prompt 13: version aligned to 1.2.19 with the rest of the iWorks.ie suite. No functional changes.
+- `Installer::DB_VERSION` stays 1.0.1 (schema).
+- Added `== Screenshots ==` captions for wordpress.org assets.

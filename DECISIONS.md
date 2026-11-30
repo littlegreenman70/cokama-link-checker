@@ -20,3 +20,4 @@
 | 2026-11-30 | Tested up to 7.1 | wordpress.org core version-check current offer is 7.1.5 (Europe/Dublin, 2026-11-30). |
 | 2026-11-30 | CSV formula prefix with a single quote | Cells starting with `=`, `+`, `-`, `@`, tab or CR are prefixed so spreadsheets do not run them as formulas. |
 | 2026-11-30 | Plugin URI and Author URI stay different | Plugin URI `https://iworks.ie/wp-tools/link-checker/`, Author URI `https://iworks.ie/`. |
+| 2026-11-30 | Bump plugin to 1.2.19; leave `DB_VERSION` at 1.0.1 | Align with the suite. Schema did not change. |

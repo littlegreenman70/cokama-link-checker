@@ -9,7 +9,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 	define( 'ABSPATH', '/tmp/wordpress/' );
 }
 if ( ! defined( 'IWIELC_VERSION' ) ) {
-	define( 'IWIELC_VERSION', '1.0.1' );
+	define( 'IWIELC_VERSION', '1.2.19' );
 }
 if ( ! defined( 'IWIELC_FILE' ) ) {
 	define( 'IWIELC_FILE', '/tmp/iworksie-link-checker/iworksie-link-checker.php' );

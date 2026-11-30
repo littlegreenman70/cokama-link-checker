@@ -72,7 +72,6 @@ final class Store {
 	 */
 	public static function upsert_extracted( array $row, $scan_id ) {
 		global $wpdb;
-		$table   = self::table();
 		$post_id = isset( $row['post_id'] ) ? absint( $row['post_id'] ) : 0;
 		$url     = isset( $row['url'] ) ? (string) $row['url'] : '';
 		$hash    = Host::hash( $url );
@@ -83,7 +82,7 @@ final class Store {
 		$zero    = 0;
 		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
-				"INSERT INTO {$table} (post_id, object_type, url_hash, url, anchor_text, scan_id, status_group, status_code, final_url, last_checked, previous_status, ignored, checked_scan_id) VALUES (%d, %s, %s, %s, %s, %s, %s, %s, %s, NULL, %s, %d, NULL) ON DUPLICATE KEY UPDATE object_type = %s, url = %s, anchor_text = %s, scan_id = %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table from prefix.
+				"INSERT INTO {$wpdb->prefix}iwielc_links (post_id, object_type, url_hash, url, anchor_text, scan_id, status_group, status_code, final_url, last_checked, previous_status, ignored, checked_scan_id) VALUES (%d, %s, %s, %s, %s, %s, %s, %s, %s, NULL, %s, %d, NULL) ON DUPLICATE KEY UPDATE object_type = %s, url = %s, anchor_text = %s, scan_id = %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table from prefix.
 				$post_id,
 				$otype,
 				$hash,

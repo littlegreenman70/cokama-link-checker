@@ -152,15 +152,15 @@ final class Installer {
 			return;
 		}
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- plugin table; keep the lowest id.
-		$wpdb->query( "DELETE t1 FROM {$table} t1 INNER JOIN {$table} t2 ON t1.post_id = t2.post_id AND t1.url_hash = t2.url_hash AND t1.id > t2.id" );
-		$indexes = $wpdb->get_results( "SHOW INDEX FROM {$table} WHERE Key_name = 'post_url'", ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$wpdb->query( "DELETE t1 FROM {$wpdb->prefix}iwielc_links t1 INNER JOIN {$wpdb->prefix}iwielc_links t2 ON t1.post_id = t2.post_id AND t1.url_hash = t2.url_hash AND t1.id > t2.id" );
+		$indexes = $wpdb->get_results( "SHOW INDEX FROM {$wpdb->prefix}iwielc_links WHERE Key_name = 'post_url'", ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		if ( ! is_array( $indexes ) || empty( $indexes ) ) {
 			return;
 		}
 		$non_unique = isset( $indexes[0]['Non_unique'] ) ? (int) $indexes[0]['Non_unique'] : 1;
 		if ( 1 === $non_unique ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- replace KEY with UNIQUE KEY via dbDelta.
-			$wpdb->query( "ALTER TABLE {$table} DROP INDEX post_url" );
+			$wpdb->query( "ALTER TABLE {$wpdb->prefix}iwielc_links DROP INDEX post_url" );
 		}
 	}
 
@@ -204,9 +204,8 @@ final class Installer {
 				}
 			}
 		}
-		$table = self::table();
-		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.PreparedSQL.InterpolatedNotPrepared,WordPress.DB.PreparedSQL.NotPrepared -- uninstall drops only this plugin's table.
-		$wpdb->query( "DROP TABLE IF EXISTS {$table}" );
+		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- uninstall drops only this plugin's table.
+		$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}iwielc_links" );
 	}
 
 	/**

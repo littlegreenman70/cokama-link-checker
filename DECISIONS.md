@@ -13,3 +13,10 @@
 | 2026-11-29 | Uninstall integration test asserts the DROP SQL, not SHOW TABLES | WP's PHPUnit harness rewrites `DROP TABLE` to `DROP TEMPORARY TABLE`, so the real table remains in the test DB. Smoke/Docker uninstall is the real drop. |
 | 2026-11-29 | Transport errors that are not DNS, refused or timeout are "Couldn't verify", never Broken | L13: loopback blocked by `wp_safe_remote_*` is a check that could not run, not a 404. |
 | 2026-11-29 | Resume is enabled after a failed Start AJAX call, and on reload if a scan is still in progress | LC10: the user must be able to continue from where it stopped. A failed start must not leave Resume disabled. |
+| 2026-11-30 | Keep text domain `iworksie-link-checker` | Review finding 3. wordpress.org would likely slug this as `iworks-ie-gentle-link-checker` from the plugin name. Ask for `iworksie-link-checker` on the submission form (`SUBMISSION-NOTES.md`). If wordpress.org assigns a different slug, the text domain and `wporg_url` must be changed to match before release. |
+| 2026-11-30 | Drop `iwielc_url_cache` | Review finding 7. `apply_cached_hash` already copies a result to other rows with the same hash in the current scan. |
+| 2026-11-30 | `INSERT ... ON DUPLICATE KEY UPDATE` with duplicated bind params | Avoid MySQL 8.0.20 `VALUES()` alias so MariaDB 12 and MySQL 8 both work. |
+| 2026-11-30 | Grade redirects by the final status | A 301 that ends at 200 is Redirected; a 301 that ends at 404/410/DNS/refused is Broken; 5xx is Server error; 401/403/429/999/timeout is Couldn't verify; hop limit is Couldn't verify ("Too many redirects"). Status column shows `301 -> 404`. |
+| 2026-11-30 | Tested up to 7.1 | wordpress.org core version-check current offer is 7.1.5 (Europe/Dublin, 2026-11-30). |
+| 2026-11-30 | CSV formula prefix with a single quote | Cells starting with `=`, `+`, `-`, `@`, tab or CR are prefixed so spreadsheets do not run them as formulas. |
+| 2026-11-30 | Plugin URI and Author URI stay different | Plugin URI `https://iworks.ie/wp-tools/link-checker/`, Author URI `https://iworks.ie/`. |

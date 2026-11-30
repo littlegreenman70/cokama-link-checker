@@ -1,6 +1,6 @@
 <?php
 /**
- * Per-host request limits for a check batch (LC4).
+ * Per-host request limits for a check batch.
  *
  * @package IWorksIE\LinkChecker
  */
@@ -16,7 +16,9 @@ final class Politeness {
 	const PER_HOST   = 2;
 
 	/**
-	 * @param array<int,array<string,mixed>> $rows      Rows with a `url` key.
+	 * Pick at most $batch_size URLs, with at most $per_host from the same host.
+	 *
+	 * @param array<int,array<string,mixed>> $rows       Rows with a `url` key.
 	 * @param int                            $batch_size Max links this batch.
 	 * @param int                            $per_host   Max per host.
 	 * @return array<int,array<string,mixed>>
@@ -45,6 +47,8 @@ final class Politeness {
 	}
 
 	/**
+	 * Lowercase host of a URL, or empty.
+	 *
 	 * @param string $url URL.
 	 * @return string
 	 */

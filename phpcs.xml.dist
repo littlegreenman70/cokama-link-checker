@@ -19,7 +19,6 @@
 	<rule ref="WordPress">
 		<!-- PSR-4 / Composer classmap filenames. -->
 		<exclude name="WordPress.Files.FileName"/>
-		<exclude name="Generic.Commenting.DocComment.MissingShort"/>
 		<exclude name="Generic.Commenting.DocComment.ShortNotCapital"/>
 	</rule>
 

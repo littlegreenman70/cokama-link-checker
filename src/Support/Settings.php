@@ -1,6 +1,6 @@
 <?php
 /**
- * Scan scope and schedule settings (LC8, LC9).
+ * Scan scope and weekly schedule settings.
  *
  * @package IWorksIE\LinkChecker
  */
@@ -15,6 +15,8 @@ final class Settings {
 	const OPTION = 'iwielc_settings';
 
 	/**
+	 * Default scan scope.
+	 *
 	 * @return array<string,mixed>
 	 */
 	public static function defaults() {
@@ -28,6 +30,8 @@ final class Settings {
 	}
 
 	/**
+	 * Stored settings merged with defaults.
+	 *
 	 * @return array<string,mixed>
 	 */
 	public static function get() {
@@ -39,6 +43,8 @@ final class Settings {
 	}
 
 	/**
+	 * Sanitize posted or stored settings.
+	 *
 	 * @param array<string,mixed> $input Raw.
 	 * @return array<string,mixed>
 	 */

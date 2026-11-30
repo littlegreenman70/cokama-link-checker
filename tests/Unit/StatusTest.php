@@ -1,6 +1,6 @@
 <?php
 /**
- * Status grouping (LC5).
+ * Status grouping for HTTP codes and transport errors.
  *
  * @package IWorksIE\LinkChecker
  */

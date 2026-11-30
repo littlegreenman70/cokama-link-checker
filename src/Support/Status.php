@@ -1,6 +1,6 @@
 <?php
 /**
- * Honest status groups (LC5).
+ * Honest status groups for HTTP codes and transport errors.
  *
  * @package IWorksIE\LinkChecker
  */

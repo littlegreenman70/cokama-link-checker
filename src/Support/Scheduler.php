@@ -1,6 +1,6 @@
 <?php
 /**
- * Optional weekly scan, one batch of 5 every 5 minutes (LC9).
+ * Optional weekly scan, one batch of five every five minutes.
  *
  * @package IWorksIE\LinkChecker
  */
@@ -8,7 +8,7 @@
 namespace IWorksIE\LinkChecker\Support;
 
 /**
- * WP-Cron hooks.
+ * WP-Cron hooks for the weekly background scan.
  */
 final class Scheduler {
 
@@ -17,16 +17,20 @@ final class Scheduler {
 	const SCHEDULE    = 'iwielc_five_minutes';
 
 	/**
+	 * Register cron schedule and hooks.
+	 *
 	 * @return void
 	 */
 	public static function hooks() {
-		// phpcs:ignore WordPress.WP.CronInterval.CronSchedulesInterval -- LC9 requires a five-minute batch tick.
+		// phpcs:ignore WordPress.WP.CronInterval.CronSchedulesInterval -- five-minute batch tick for shared hosting.
 		add_filter( 'cron_schedules', array( self::class, 'schedules' ) );
 		add_action( self::WEEKLY_HOOK, array( self::class, 'start_weekly' ) );
 		add_action( self::BATCH_HOOK, array( self::class, 'run_batch' ) );
 	}
 
 	/**
+	 * Add the five-minute interval used between check batches.
+	 *
 	 * @param array<string,array<string,mixed>> $schedules Schedules.
 	 * @return array<string,array<string,mixed>>
 	 */
@@ -35,13 +39,15 @@ final class Scheduler {
 			$schedules = array();
 		}
 		$schedules[ self::SCHEDULE ] = array(
-			'interval' => 5 * MINUTE_IN_SECONDS, // phpcs:ignore WordPress.WP.CronInterval.CronSchedulesInterval -- LC9: one batch of 5 every 5 minutes.
+			'interval' => 5 * MINUTE_IN_SECONDS, // phpcs:ignore WordPress.WP.CronInterval.CronSchedulesInterval -- one batch of five every five minutes.
 			'display'  => __( 'Every five minutes (iWorks.ie Link Checker)', 'iworksie-link-checker' ),
 		);
 		return $schedules;
 	}
 
 	/**
+	 * Enable or disable the weekly event.
+	 *
 	 * @param bool $enabled On.
 	 * @return void
 	 */
@@ -60,11 +66,23 @@ final class Scheduler {
 	}
 
 	/**
+	 * Start a weekly scan unless a manual or paused scan is already running.
+	 *
 	 * @return void
 	 */
 	public static function start_weekly() {
 		$settings = Settings::get();
 		if ( empty( $settings['schedule'] ) ) {
+			return;
+		}
+		$state = Store::state();
+		$phase = isset( $state['phase'] ) ? (string) $state['phase'] : '';
+		if ( '' !== $phase && 'done' !== $phase ) {
+			$why = ! empty( $state['paused'] )
+				? 'weekly scan skipped because a scan is paused'
+				: 'weekly scan skipped because a scan is already in progress';
+			update_option( 'iwielc_last_weekly_skip', $why, false );
+			error_log( 'iWorks.ie Link Checker: ' . $why . '.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- requested skip reason for operators.
 			return;
 		}
 		Store::start_scan();
@@ -74,6 +92,8 @@ final class Scheduler {
 	}
 
 	/**
+	 * Run one polite batch from cron, then unschedule when finished.
+	 *
 	 * @return void
 	 */
 	public static function run_batch() {
@@ -93,6 +113,8 @@ final class Scheduler {
 	}
 
 	/**
+	 * Human-readable next weekly run, or "Not scheduled."
+	 *
 	 * @return string Next run label.
 	 */
 	public static function next_run_label() {
@@ -108,6 +130,8 @@ final class Scheduler {
 	}
 
 	/**
+	 * Unschedule the five-minute batch event.
+	 *
 	 * @return void
 	 */
 	public static function clear_batch() {
@@ -119,6 +143,8 @@ final class Scheduler {
 	}
 
 	/**
+	 * Unschedule weekly and batch events.
+	 *
 	 * @return void
 	 */
 	public static function clear_all() {

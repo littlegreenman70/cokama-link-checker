@@ -1,6 +1,6 @@
 <?php
 /**
- * Recheck, Ignore and uninstall (LC7, uninstall).
+ * Recheck, Ignore, weekly skip and uninstall.
  *
  * @package IWorksIE\LinkChecker
  */
@@ -8,6 +8,7 @@
 namespace IWorksIE\LinkChecker\Tests\Integration;
 
 use IWorksIE\LinkChecker\Support\Installer;
+use IWorksIE\LinkChecker\Support\Scheduler;
 use IWorksIE\LinkChecker\Support\Status;
 use IWorksIE\LinkChecker\Support\Store;
 use WP_UnitTestCase;
@@ -87,6 +88,27 @@ final class RecheckIgnoreUninstallTest extends WP_UnitTestCase {
 		Store::set_ignored( $id, false );
 		$row = Store::get( $id );
 		$this->assertSame( '0', (string) $row['ignored'] );
+	}
+
+	/**
+	 * @return void
+	 */
+	public function test_weekly_scan_skips_when_a_scan_is_in_progress() {
+		update_option(
+			'iwielc_settings',
+			array(
+				'post_types'    => array( 'post' ),
+				'post_statuses' => array( 'publish' ),
+				'custom_fields' => false,
+				'scan_menus'    => false,
+				'schedule'      => true,
+			)
+		);
+		Store::start_scan();
+		$first = (string) Store::state()['scan_id'];
+		Scheduler::start_weekly();
+		$this->assertSame( $first, (string) Store::state()['scan_id'] );
+		$this->assertNotFalse( get_option( 'iwielc_last_weekly_skip', false ) );
 	}
 
 	/**

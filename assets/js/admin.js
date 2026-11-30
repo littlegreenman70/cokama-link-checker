@@ -4,6 +4,7 @@
 	var cfg = window.iwielcAdmin || {};
 	var running = false;
 	var timer = null;
+	var lastPercent = 0;
 
 	function noticeEl() {
 		return document.getElementById('iwielc-error');
@@ -32,6 +33,7 @@
 	}
 
 	function setBar(percent, label) {
+		lastPercent = percent;
 		var bar = document.getElementById('iwielc-bar');
 		var lab = document.getElementById('iwielc-progress-label');
 		if (lab) {
@@ -85,6 +87,20 @@
 		return strings.ajaxFailed;
 	}
 
+	function phaseLabel(d) {
+		var strings = cfg.strings || {};
+		if (d.phase === 'extract_posts' || d.phase === 'extract_menus' || d.phase === 'prune') {
+			return strings.extracting;
+		}
+		if (d.phase === 'check') {
+			return strings.checking;
+		}
+		if (d.done) {
+			return strings.done;
+		}
+		return strings.running;
+	}
+
 	function post(action, extra) {
 		var data = $.extend(
 			{
@@ -101,6 +117,28 @@
 		});
 	}
 
+	function handleTick(d) {
+		var strings = cfg.strings || {};
+		if (d.busy) {
+			setBar(d.percent || lastPercent, strings.busy || strings.running);
+			timer = window.setTimeout(tick, cfg.pauseMs || 1000);
+			return;
+		}
+		if (d.paused) {
+			running = false;
+			setButtons('paused');
+			setBar(d.percent || lastPercent, strings.paused);
+			return;
+		}
+		setBar(d.percent || 0, phaseLabel(d));
+		if (d.done) {
+			running = false;
+			setButtons('idle');
+			return;
+		}
+		timer = window.setTimeout(tick, cfg.pauseMs || 1000);
+	}
+
 	function tick() {
 		if (!running) {
 			return;
@@ -113,23 +151,7 @@
 					showError((cfg.strings && cfg.strings.ajaxFailed) || '');
 					return;
 				}
-				var d = res.data || {};
-				var strings = cfg.strings || {};
-				var label = strings.running;
-				if (d.phase === 'extract_posts' || d.phase === 'extract_menus' || d.phase === 'prune') {
-					label = strings.extracting;
-				} else if (d.phase === 'check') {
-					label = strings.checking;
-				} else if (d.done) {
-					label = strings.done;
-				}
-				setBar(d.percent || 0, label);
-				if (d.done) {
-					running = false;
-					setButtons('idle');
-					return;
-				}
-				timer = window.setTimeout(tick, cfg.pauseMs || 1000);
+				handleTick(res.data || {});
 			})
 			.fail(function (jqXHR, textStatus) {
 				running = false;
@@ -139,6 +161,18 @@
 	}
 
 	$(function () {
+		var initial = cfg.initial || {};
+		if (initial.phase && initial.phase !== 'done') {
+			setBar(initial.percent || 0, initial.paused ? (cfg.strings && cfg.strings.paused) || '' : phaseLabel(initial));
+			if (initial.paused) {
+				setButtons('paused');
+			} else {
+				running = true;
+				setButtons('running');
+				timer = window.setTimeout(tick, cfg.pauseMs || 1000);
+			}
+		}
+
 		$('#iwielc-start').on('click', function () {
 			hideError();
 			running = true;
@@ -151,9 +185,7 @@
 						showError((cfg.strings && cfg.strings.ajaxFailed) || '');
 						return;
 					}
-					var d = res.data || {};
-					setBar(d.percent || 0, (cfg.strings && cfg.strings.extracting) || '');
-					timer = window.setTimeout(tick, cfg.pauseMs || 1000);
+					handleTick(res.data || {});
 				})
 				.fail(function (jqXHR, textStatus) {
 					running = false;
@@ -169,7 +201,7 @@
 			}
 			post('iwielc_scan_pause');
 			setButtons('paused');
-			setBar(0, (cfg.strings && cfg.strings.paused) || '');
+			setBar(lastPercent, (cfg.strings && cfg.strings.paused) || '');
 		});
 
 		$('#iwielc-resume').on('click', function () {
@@ -177,7 +209,11 @@
 			running = true;
 			setButtons('running');
 			post('iwielc_scan_resume')
-				.done(function () {
+				.done(function (res) {
+					if (res && res.success) {
+						handleTick(res.data || {});
+						return;
+					}
 					timer = window.setTimeout(tick, cfg.pauseMs || 1000);
 				})
 				.fail(function (jqXHR, textStatus) {
@@ -200,15 +236,25 @@
 		});
 
 		$(document).on('click', '[data-iwielc-ignore]', function () {
-			post('iwielc_ignore', { id: $(this).data('iwielc-ignore'), ignore: 1 }).done(function () {
-				window.location.reload();
-			});
+			hideError();
+			post('iwielc_ignore', { id: $(this).data('iwielc-ignore'), ignore: 1 })
+				.done(function () {
+					window.location.reload();
+				})
+				.fail(function (jqXHR, textStatus) {
+					showError(failMessage(jqXHR, textStatus) || (cfg.strings && cfg.strings.ignoreFailed) || '');
+				});
 		});
 
 		$(document).on('click', '[data-iwielc-unignore]', function () {
-			post('iwielc_ignore', { id: $(this).data('iwielc-unignore'), ignore: 0 }).done(function () {
-				window.location.reload();
-			});
+			hideError();
+			post('iwielc_ignore', { id: $(this).data('iwielc-unignore'), ignore: 0 })
+				.done(function () {
+					window.location.reload();
+				})
+				.fail(function (jqXHR, textStatus) {
+					showError(failMessage(jqXHR, textStatus) || (cfg.strings && cfg.strings.ignoreFailed) || '');
+				});
 		});
 	});
 })(window.jQuery);

@@ -1,6 +1,6 @@
 <?php
 /**
- * Results table (LC7).
+ * Results table of checked links.
  *
  * @package IWorksIE\LinkChecker
  */
@@ -16,12 +16,9 @@ use IWorksIE\LinkChecker\Support\Store;
 final class LinksTable extends \WP_List_Table {
 
 	/**
-	 * Constructor.
+	 * Set list table args. WP_List_Table must already be loaded.
 	 */
 	public function __construct() {
-		if ( ! class_exists( '\WP_List_Table' ) ) {
-			require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
-		}
 		parent::__construct(
 			array(
 				'singular' => 'iwielc_link',
@@ -32,6 +29,8 @@ final class LinksTable extends \WP_List_Table {
 	}
 
 	/**
+	 * Column titles.
+	 *
 	 * @return array<string,string>
 	 */
 	public function get_columns() {
@@ -45,6 +44,8 @@ final class LinksTable extends \WP_List_Table {
 	}
 
 	/**
+	 * No sortable columns in this table.
+	 *
 	 * @return array<string,string>
 	 */
 	protected function get_sortable_columns() {
@@ -52,6 +53,8 @@ final class LinksTable extends \WP_List_Table {
 	}
 
 	/**
+	 * Status-group filter links with counts.
+	 *
 	 * @return array<string,string>
 	 */
 	protected function get_views() {
@@ -85,6 +88,8 @@ final class LinksTable extends \WP_List_Table {
 	}
 
 	/**
+	 * Load the current page of rows.
+	 *
 	 * @return void
 	 */
 	public function prepare_items() {
@@ -110,6 +115,8 @@ final class LinksTable extends \WP_List_Table {
 	}
 
 	/**
+	 * URL column with Recheck and Ignore actions.
+	 *
 	 * @param array<string,mixed> $item Item.
 	 * @return string
 	 */
@@ -129,6 +136,8 @@ final class LinksTable extends \WP_List_Table {
 	}
 
 	/**
+	 * Status group, code chain and final URL.
+	 *
 	 * @param array<string,mixed> $item Item.
 	 * @return string
 	 */
@@ -147,6 +156,8 @@ final class LinksTable extends \WP_List_Table {
 	}
 
 	/**
+	 * Anchor text.
+	 *
 	 * @param array<string,mixed> $item Item.
 	 * @return string
 	 */
@@ -155,6 +166,8 @@ final class LinksTable extends \WP_List_Table {
 	}
 
 	/**
+	 * Post or menu item the link was found in.
+	 *
 	 * @param array<string,mixed> $item Item.
 	 * @return string
 	 */
@@ -166,7 +179,7 @@ final class LinksTable extends \WP_List_Table {
 		}
 		$post = get_post( $post_id );
 		if ( ! $post instanceof \WP_Post ) {
-			return '—' . (string) $post_id;
+			return '-' . (string) $post_id;
 		}
 		$edit  = get_edit_post_link( $post_id, 'raw' );
 		$view  = get_permalink( $post_id );
@@ -186,18 +199,22 @@ final class LinksTable extends \WP_List_Table {
 	}
 
 	/**
+	 * Last checked datetime, or a hyphen if never checked.
+	 *
 	 * @param array<string,mixed> $item Item.
 	 * @return string
 	 */
 	public function column_last_checked( $item ) {
 		$when = isset( $item['last_checked'] ) ? (string) $item['last_checked'] : '';
 		if ( '' === $when ) {
-			return '—';
+			return '-';
 		}
 		return esc_html( $when );
 	}
 
 	/**
+	 * Fallback for unknown columns.
+	 *
 	 * @param array<string,mixed> $item        Item.
 	 * @param string              $column_name Column.
 	 * @return string

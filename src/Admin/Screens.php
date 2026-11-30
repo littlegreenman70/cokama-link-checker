@@ -19,11 +19,15 @@ use IWorksIE\LinkChecker\Vendor\IWorksIE\Core\Core;
 final class Screens {
 
 	/**
+	 * Shared tools core.
+	 *
 	 * @var Core
 	 */
 	private $core;
 
 	/**
+	 * Store the core used for page chrome.
+	 *
 	 * @param Core $core Core.
 	 */
 	public function __construct( Core $core ) {
@@ -31,6 +35,8 @@ final class Screens {
 	}
 
 	/**
+	 * Register settings and CSV export post actions.
+	 *
 	 * @return void
 	 */
 	public function hooks() {
@@ -39,6 +45,8 @@ final class Screens {
 	}
 
 	/**
+	 * Render the plugin admin page.
+	 *
 	 * @return void
 	 */
 	public function render() {
@@ -57,6 +65,9 @@ final class Screens {
 				),
 			),
 			function ( $active ) {
+				if ( isset( $_GET['updated'] ) && '1' === sanitize_text_field( wp_unslash( (string) $_GET['updated'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only flag from our redirect.
+					echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings saved.', 'iworksie-link-checker' ) . '</p></div>';
+				}
 				switch ( $active ) {
 					case 'results':
 						$this->render_results();
@@ -73,6 +84,8 @@ final class Screens {
 	}
 
 	/**
+	 * Scan tab: start, pause, resume and progress.
+	 *
 	 * @return void
 	 */
 	private function render_scan() {
@@ -93,9 +106,14 @@ final class Screens {
 	}
 
 	/**
+	 * Results tab: filtered table and CSV export.
+	 *
 	 * @return void
 	 */
 	private function render_results() {
+		if ( ! class_exists( '\WP_List_Table' ) ) {
+			require_once ABSPATH . 'wp-admin/includes/class-wp-list-table.php';
+		}
 		$table = new LinksTable();
 		$table->prepare_items();
 		$group  = isset( $_GET['status_group'] ) ? sanitize_key( wp_unslash( (string) $_GET['status_group'] ) ) : 'all'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
@@ -120,6 +138,8 @@ final class Screens {
 	}
 
 	/**
+	 * Settings tab: scan scope and weekly schedule.
+	 *
 	 * @return void
 	 */
 	private function render_settings() {
@@ -162,6 +182,8 @@ final class Screens {
 	}
 
 	/**
+	 * Save settings and redirect with updated=1.
+	 *
 	 * @return void
 	 */
 	public function save_settings() {
@@ -194,6 +216,8 @@ final class Screens {
 	}
 
 	/**
+	 * Stream the current filtered view as CSV.
+	 *
 	 * @return void
 	 */
 	public function export_csv() {

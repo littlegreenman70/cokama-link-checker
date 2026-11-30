@@ -1,6 +1,6 @@
 <?php
 /**
- * Scan, recheck, ignore AJAX (LC10).
+ * Scan, recheck and ignore AJAX handlers.
  *
  * @package IWorksIE\LinkChecker
  */
@@ -18,11 +18,15 @@ use IWorksIE\LinkChecker\Vendor\IWorksIE\Core\Core;
 final class Ajax {
 
 	/**
+	 * Shared tools core.
+	 *
 	 * @var Core
 	 */
 	private $core;
 
 	/**
+	 * Store the core used for capability checks.
+	 *
 	 * @param Core $core Core.
 	 */
 	public function __construct( Core $core ) {
@@ -30,6 +34,8 @@ final class Ajax {
 	}
 
 	/**
+	 * Register AJAX actions.
+	 *
 	 * @return void
 	 */
 	public function hooks() {
@@ -42,6 +48,8 @@ final class Ajax {
 	}
 
 	/**
+	 * Start a new scan and run the first tick.
+	 *
 	 * @return void
 	 */
 	public function scan_start() {
@@ -51,6 +59,8 @@ final class Ajax {
 	}
 
 	/**
+	 * Advance one scan tick.
+	 *
 	 * @return void
 	 */
 	public function scan_tick() {
@@ -59,6 +69,8 @@ final class Ajax {
 	}
 
 	/**
+	 * Pause the current scan.
+	 *
 	 * @return void
 	 */
 	public function scan_pause() {
@@ -66,10 +78,12 @@ final class Ajax {
 		$state           = Store::state();
 		$state['paused'] = true;
 		Store::save_state( $state );
-		wp_send_json_success( array( 'paused' => true ) );
+		wp_send_json_success( Scanner::status() );
 	}
 
 	/**
+	 * Resume a paused scan and run one tick.
+	 *
 	 * @return void
 	 */
 	public function scan_resume() {
@@ -82,6 +96,8 @@ final class Ajax {
 	}
 
 	/**
+	 * Recheck one stored URL.
+	 *
 	 * @return void
 	 */
 	public function recheck() {
@@ -96,13 +112,16 @@ final class Ajax {
 				404
 			);
 		}
-		$result = Checker::check( (string) $row['url'] );
-		Store::apply_result( $id, $result );
-		Store::cache_set( (string) $row['url_hash'], $result );
+		$result  = Checker::check( (string) $row['url'] );
+		$state   = Store::state();
+		$scan_id = isset( $state['scan_id'] ) ? (string) $state['scan_id'] : '';
+		Store::apply_result( $id, $result, $scan_id );
 		wp_send_json_success( $result );
 	}
 
 	/**
+	 * Ignore or stop ignoring one row.
+	 *
 	 * @return void
 	 */
 	public function ignore() {
@@ -114,6 +133,8 @@ final class Ajax {
 	}
 
 	/**
+	 * Require a valid nonce and manage_options.
+	 *
 	 * @return void
 	 */
 	private function guard() {

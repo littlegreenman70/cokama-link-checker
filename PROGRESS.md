@@ -27,3 +27,9 @@
 - Finding 6 and 13: CSV formula prefix and unbounded batched export.
 - Finding 7: dropped `iwielc_url_cache`.
 - Findings 8-12, 14-15: schemes, fragments, join_relative, JS notices, multisite uninstall, settings saved notice, phpcs summaries, version 1.0.1.
+- Local: composer lint/analyse, 57 unit, 8 integration. Plugin Check on unzipped zip: 0 errors, 0 warnings.
+- Zip SHA-256: `0b7b26087d8997886a71c8e809282a16bbe6d4458768d6aec14e735c31068038`
+- PR #1 title set to 1.0.1. Final commit `9d6e793dfb94213a70813759d71c0867ee3c22d5`. CI all green including PHP 7.4 smoke (`PASS  version 1.0.1` on WordPress 6.5.15, PHP 7.4.33).
+- 1.0.0 → 1.0.1 upgrade on www.iworks.new: 164 rows kept, UNIQUE `post_url`, `checked_scan_id` added. Version 1.0.1, no `.git`.
+- Playwright screens in `~/Downloads/iworks-new-plugins/screens/iworksie-link-checker/1.0.1/`.
+- Live iworks.ie not touched. PR not merged.

@@ -1,6 +1,6 @@
 <?php
 /**
- * Extract and check orchestration (LC1, LC10).
+ * Extract and check orchestration for one AJAX or cron tick.
  *
  * @package IWorksIE\LinkChecker
  */
@@ -13,6 +13,8 @@ namespace IWorksIE\LinkChecker\Support;
 final class Scanner {
 
 	const EXTRACT_BATCH = 50;
+	const LOCK_OPTION   = 'iwielc_tick_lock';
+	const LOCK_TTL      = 60;
 
 	/**
 	 * Advance the scan one step. Returns a payload for the admin UI.
@@ -20,34 +22,35 @@ final class Scanner {
 	 * @return array<string,mixed>
 	 */
 	public static function tick() {
-		$state = Store::state();
-		if ( empty( $state['phase'] ) ) {
-			$state = Store::start_scan();
+		if ( ! self::acquire_lock() ) {
+			$out            = self::status();
+			$out['busy']    = true;
+			$out['message'] = __( 'Another check is already running. Trying again shortly.', 'iworksie-link-checker' );
+			return $out;
 		}
-		if ( ! empty( $state['paused'] ) ) {
-			return self::payload( $state, __( 'Paused.', 'iworksie-link-checker' ) );
+		try {
+			return self::tick_unlocked();
+		} finally {
+			self::release_lock();
 		}
-
-		$phase = (string) $state['phase'];
-		if ( 'extract_posts' === $phase ) {
-			$state = self::extract_posts( $state );
-		} elseif ( 'extract_menus' === $phase ) {
-			$state = self::extract_menus( $state );
-		} elseif ( 'prune' === $phase ) {
-			Store::prune_vanished( (string) $state['scan_id'] );
-			$state['phase']      = 'check';
-			$state['check_done'] = 0;
-			Store::save_state( $state );
-		} elseif ( 'check' === $phase ) {
-			$state = self::check_batch( $state );
-		}
-
-		Store::save_state( $state );
-		return self::payload( $state, '' );
 	}
 
 	/**
-	 * LC1: 50 posts per request.
+	 * Current scan progress without taking a lock or advancing the scan.
+	 *
+	 * @return array<string,mixed>
+	 */
+	public static function status() {
+		$state = Store::state();
+		$msg   = '';
+		if ( ! empty( $state['paused'] ) ) {
+			$msg = __( 'Paused.', 'iworksie-link-checker' );
+		}
+		return self::payload( $state, $msg );
+	}
+
+	/**
+	 * Collect links from up to 50 posts in this request.
 	 *
 	 * @param array<string,mixed> $state State.
 	 * @return array<string,mixed>
@@ -107,6 +110,8 @@ final class Scanner {
 	}
 
 	/**
+	 * Collect custom menu item URLs.
+	 *
 	 * @param array<string,mixed> $state State.
 	 * @return array<string,mixed>
 	 */
@@ -150,6 +155,8 @@ final class Scanner {
 	}
 
 	/**
+	 * Pull http(s) URLs from public custom field values.
+	 *
 	 * @param \WP_Post $post Post.
 	 * @param string   $base Permalink.
 	 * @param string   $home Home URL.
@@ -189,45 +196,46 @@ final class Scanner {
 	}
 
 	/**
-	 * Check up to 5 URLs, max 2 per host, reuse cache (LC4).
+	 * Check up to five URLs, at most two per host, reusing results for the same hash.
 	 *
 	 * @param array<string,mixed> $state State.
 	 * @return array<string,mixed>
 	 */
 	private static function check_batch( array $state ) {
-		$candidates = Store::unchecked( 40 );
+		$scan_id    = isset( $state['scan_id'] ) ? (string) $state['scan_id'] : '';
+		$candidates = Store::unchecked( 40, $scan_id );
 		if ( empty( $candidates ) ) {
 			$state['phase'] = 'done';
 			return $state;
 		}
 		$picked = Politeness::pick( $candidates, Politeness::BATCH_SIZE, Politeness::PER_HOST );
 		foreach ( $picked as $row ) {
-			$hash   = (string) $row['url_hash'];
-			$cached = Store::cache_get( $hash );
-			if ( null !== $cached ) {
-				Store::apply_result( (int) $row['id'], $cached );
-				Store::apply_cached_hash( $hash, $cached );
+			$fresh = Store::get( (int) $row['id'] );
+			if ( is_array( $fresh ) && isset( $fresh['checked_scan_id'] ) && (string) $fresh['checked_scan_id'] === $scan_id ) {
 				continue;
 			}
+			$hash   = (string) $row['url_hash'];
 			$result = Checker::check( (string) $row['url'] );
-			Store::cache_set( $hash, $result );
-			Store::apply_result( (int) $row['id'], $result );
-			Store::apply_cached_hash( $hash, $result );
+			Store::apply_result( (int) $row['id'], $result, $scan_id );
+			Store::apply_cached_hash( $hash, $result, $scan_id );
 		}
 		$state['check_done'] = isset( $state['check_done'] ) ? (int) $state['check_done'] + count( $picked ) : count( $picked );
-		if ( 0 === Store::unchecked_count() ) {
+		if ( 0 === Store::unchecked_count( $scan_id ) ) {
 			$state['phase'] = 'done';
 		}
 		return $state;
 	}
 
 	/**
+	 * JSON payload for the admin progress UI.
+	 *
 	 * @param array<string,mixed> $state   State.
 	 * @param string              $message Message.
 	 * @return array<string,mixed>
 	 */
 	private static function payload( array $state, $message ) {
-		$unchecked = Store::unchecked_count();
+		$scan_id   = isset( $state['scan_id'] ) ? (string) $state['scan_id'] : '';
+		$unchecked = Store::unchecked_count( $scan_id );
 		$counts    = Store::group_counts();
 		$total     = isset( $state['post_total'] ) ? (int) $state['post_total'] : 0;
 		$offset    = isset( $state['post_offset'] ) ? (int) $state['post_offset'] : 0;
@@ -248,6 +256,7 @@ final class Scanner {
 			'percent'     => $percent,
 			'message'     => $message,
 			'paused'      => ! empty( $state['paused'] ),
+			'busy'        => false,
 			'error'       => isset( $state['error'] ) ? (string) $state['error'] : '',
 			'counts'      => $counts,
 			'unchecked'   => $unchecked,
@@ -255,5 +264,65 @@ final class Scanner {
 			'post_total'  => $total,
 			'done'        => 'done' === $phase,
 		);
+	}
+
+	/**
+	 * Advance one step with the tick lock already held.
+	 *
+	 * @return array<string,mixed>
+	 */
+	private static function tick_unlocked() {
+		$state = Store::state();
+		if ( empty( $state['phase'] ) ) {
+			$state = Store::start_scan();
+		}
+		if ( ! empty( $state['paused'] ) ) {
+			return self::payload( $state, __( 'Paused.', 'iworksie-link-checker' ) );
+		}
+
+		$phase = (string) $state['phase'];
+		if ( 'extract_posts' === $phase ) {
+			$state = self::extract_posts( $state );
+		} elseif ( 'extract_menus' === $phase ) {
+			$state = self::extract_menus( $state );
+		} elseif ( 'prune' === $phase ) {
+			Store::prune_vanished( (string) $state['scan_id'] );
+			$state['phase']      = 'check';
+			$state['check_done'] = 0;
+			Store::save_state( $state );
+		} elseif ( 'check' === $phase ) {
+			$state = self::check_batch( $state );
+		}
+
+		Store::save_state( $state );
+		return self::payload( $state, '' );
+	}
+
+	/**
+	 * Take the short tick lock, or take over a lock older than 60 seconds.
+	 *
+	 * @return bool
+	 */
+	private static function acquire_lock() {
+		$now = time();
+		// WordPress still accepts the autoload string 'no'; that is the atomic lock from the review.
+		if ( add_option( self::LOCK_OPTION, $now, '', 'no' ) ) { // @phpstan-ignore argument.type
+			return true;
+		}
+		$existing = (int) get_option( self::LOCK_OPTION, 0 );
+		if ( $existing > 0 && ( $now - $existing ) < self::LOCK_TTL ) {
+			return false;
+		}
+		update_option( self::LOCK_OPTION, $now, false );
+		return true;
+	}
+
+	/**
+	 * Drop the tick lock.
+	 *
+	 * @return void
+	 */
+	private static function release_lock() {
+		delete_option( self::LOCK_OPTION );
 	}
 }

@@ -1,6 +1,6 @@
 <?php
 /**
- * Link rows: upsert on rescan, prune vanished links (LC2).
+ * Link rows: upsert on rescan, prune vanished links, record check results.
  *
  * @package IWorksIE\LinkChecker
  */
@@ -12,10 +12,11 @@ namespace IWorksIE\LinkChecker\Support;
  */
 final class Store {
 
-	const SCAN_OPTION  = 'iwielc_scan_state';
-	const CACHE_OPTION = 'iwielc_url_cache';
+	const SCAN_OPTION = 'iwielc_scan_state';
 
 	/**
+	 * Prefixed table name for the current site.
+	 *
 	 * @return string
 	 */
 	public static function table() {
@@ -23,7 +24,7 @@ final class Store {
 	}
 
 	/**
-	 * Start a scan without truncating (LC2).
+	 * Start a scan without truncating existing rows.
 	 *
 	 * @return array<string,mixed>
 	 */
@@ -39,11 +40,12 @@ final class Store {
 			'started'     => time(),
 		);
 		update_option( self::SCAN_OPTION, $state, false );
-		delete_option( self::CACHE_OPTION );
 		return $state;
 	}
 
 	/**
+	 * Current scan state option.
+	 *
 	 * @return array<string,mixed>
 	 */
 	public static function state() {
@@ -52,6 +54,8 @@ final class Store {
 	}
 
 	/**
+	 * Persist scan state.
+	 *
 	 * @param array<string,mixed> $state State.
 	 * @return void
 	 */
@@ -60,61 +64,47 @@ final class Store {
 	}
 
 	/**
-	 * Upsert one extracted link. Keeps last_checked and previous status.
+	 * Insert or update one extracted link. Keeps status, previous status and last checked.
 	 *
-	 * @param array<string,mixed> $row Row.
+	 * @param array<string,mixed> $row     Row.
 	 * @param string              $scan_id Scan id.
 	 * @return void
 	 */
 	public static function upsert_extracted( array $row, $scan_id ) {
 		global $wpdb;
-		$table    = self::table();
-		$post_id  = isset( $row['post_id'] ) ? absint( $row['post_id'] ) : 0;
-		$url      = isset( $row['url'] ) ? (string) $row['url'] : '';
-		$hash     = Host::hash( $url );
-		$anchor   = isset( $row['anchor'] ) ? substr( (string) $row['anchor'], 0, 255 ) : '';
-		$otype    = isset( $row['object_type'] ) ? sanitize_key( (string) $row['object_type'] ) : 'post';
-		$existing = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching -- plugin table.
+		$table   = self::table();
+		$post_id = isset( $row['post_id'] ) ? absint( $row['post_id'] ) : 0;
+		$url     = isset( $row['url'] ) ? (string) $row['url'] : '';
+		$hash    = Host::hash( $url );
+		$anchor  = isset( $row['anchor'] ) ? substr( (string) $row['anchor'], 0, 255 ) : '';
+		$otype   = isset( $row['object_type'] ) ? sanitize_key( (string) $row['object_type'] ) : 'post';
+		$scan_id = (string) $scan_id;
+		$empty   = '';
+		$zero    = 0;
+		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
-				"SELECT id, last_checked, status_group, status_code, previous_status, ignored FROM {$wpdb->prefix}iwielc_links WHERE post_id = %d AND url_hash = %s LIMIT 1", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table from prefix.
+				"INSERT INTO {$table} (post_id, object_type, url_hash, url, anchor_text, scan_id, status_group, status_code, final_url, last_checked, previous_status, ignored, checked_scan_id) VALUES (%d, %s, %s, %s, %s, %s, %s, %s, %s, NULL, %s, %d, NULL) ON DUPLICATE KEY UPDATE object_type = %s, url = %s, anchor_text = %s, scan_id = %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table from prefix.
 				$post_id,
-				$hash
-			),
-			ARRAY_A
-		);
-		$data     = array(
-			'object_type' => $otype,
-			'url_hash'    => $hash,
-			'url'         => $url,
-			'anchor_text' => $anchor,
-			'scan_id'     => $scan_id,
-			'post_id'     => $post_id,
-		);
-		if ( is_array( $existing ) ) {
-			$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-				$table,
-				$data,
-				array( 'id' => (int) $existing['id'] ),
-				array( '%s', '%s', '%s', '%s', '%s', '%d' ),
-				array( '%d' )
-			);
-			return;
-		}
-		$data['status_group']    = Status::GROUP_UNCHECKED;
-		$data['status_code']     = '';
-		$data['final_url']       = '';
-		$data['last_checked']    = null;
-		$data['previous_status'] = '';
-		$data['ignored']         = 0;
-		$wpdb->insert( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery
-			$table,
-			$data,
-			array( '%s', '%s', '%s', '%s', '%s', '%d', '%s', '%s', '%s', '%s', '%s', '%d' )
+				$otype,
+				$hash,
+				$url,
+				$anchor,
+				$scan_id,
+				Status::GROUP_UNCHECKED,
+				$empty,
+				$empty,
+				$empty,
+				$zero,
+				$otype,
+				$url,
+				$anchor,
+				$scan_id
+			)
 		);
 	}
 
 	/**
-	 * Remove rows whose links were not seen in this scan (LC2).
+	 * Remove rows whose links were not seen in this scan.
 	 *
 	 * @param string $scan_id Scan id.
 	 * @return int Rows deleted.
@@ -133,11 +123,12 @@ final class Store {
 	/**
 	 * Apply a check result. Copies current status into previous_status.
 	 *
-	 * @param int                 $id     Row id.
-	 * @param array<string,mixed> $result Result.
+	 * @param int                 $id      Row id.
+	 * @param array<string,mixed> $result  Result.
+	 * @param string              $scan_id Scan that produced this result.
 	 * @return void
 	 */
-	public static function apply_result( $id, array $result ) {
+	public static function apply_result( $id, array $result, $scan_id = '' ) {
 		global $wpdb;
 		$table = self::table();
 		$row   = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
@@ -148,78 +139,129 @@ final class Store {
 			ARRAY_A
 		);
 		$prev  = is_array( $row ) ? (string) $row['status_group'] : '';
+		if ( '' === $scan_id ) {
+			$state   = self::state();
+			$scan_id = isset( $state['scan_id'] ) ? (string) $state['scan_id'] : '';
+		}
+		$data    = array(
+			'previous_status' => $prev,
+			'status_group'    => isset( $result['group'] ) ? (string) $result['group'] : Status::GROUP_UNVERIFIED,
+			'status_code'     => isset( $result['code'] ) ? (string) $result['code'] : '',
+			'final_url'       => isset( $result['final_url'] ) ? (string) $result['final_url'] : '',
+			'last_checked'    => current_time( 'mysql' ),
+		);
+		$formats = array( '%s', '%s', '%s', '%s', '%s' );
+		if ( '' !== $scan_id ) {
+			$data['checked_scan_id'] = $scan_id;
+			$formats[]               = '%s';
+		}
 		$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$table,
-			array(
-				'previous_status' => $prev,
-				'status_group'    => isset( $result['group'] ) ? (string) $result['group'] : Status::GROUP_UNVERIFIED,
-				'status_code'     => isset( $result['code'] ) ? (string) $result['code'] : '',
-				'final_url'       => isset( $result['final_url'] ) ? (string) $result['final_url'] : '',
-				'last_checked'    => current_time( 'mysql' ),
-			),
+			$data,
 			array( 'id' => (int) $id ),
-			array( '%s', '%s', '%s', '%s', '%s' ),
+			$formats,
 			array( '%d' )
 		);
 	}
 
 	/**
-	 * Apply a cached result to every unchecked row with that URL hash in this scan.
+	 * Copy a result onto every not-yet-checked row with that URL hash.
 	 *
 	 * @param string              $hash    URL hash.
 	 * @param array<string,mixed> $result  Result.
+	 * @param string              $scan_id Current scan id.
 	 * @return void
 	 */
-	public static function apply_cached_hash( $hash, array $result ) {
+	public static function apply_cached_hash( $hash, array $result, $scan_id = '' ) {
 		global $wpdb;
-		$ids = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-			$wpdb->prepare(
-				"SELECT id FROM {$wpdb->prefix}iwielc_links WHERE url_hash = %s AND ignored = 0 AND status_group = %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-				$hash,
-				Status::GROUP_UNCHECKED
-			)
-		);
+		if ( '' === $scan_id ) {
+			$state   = self::state();
+			$scan_id = isset( $state['scan_id'] ) ? (string) $state['scan_id'] : '';
+		}
+		if ( '' === $scan_id ) {
+			$ids = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+				$wpdb->prepare(
+					"SELECT id FROM {$wpdb->prefix}iwielc_links WHERE url_hash = %s AND ignored = 0 AND checked_scan_id IS NULL", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					$hash
+				)
+			);
+		} else {
+			$ids = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+				$wpdb->prepare(
+					"SELECT id FROM {$wpdb->prefix}iwielc_links WHERE url_hash = %s AND ignored = 0 AND (checked_scan_id IS NULL OR checked_scan_id <> %s)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					$hash,
+					$scan_id
+				)
+			);
+		}
 		if ( ! is_array( $ids ) ) {
 			return;
 		}
 		foreach ( $ids as $id ) {
-			self::apply_result( (int) $id, $result );
+			self::apply_result( (int) $id, $result, $scan_id );
 		}
 	}
 
 	/**
-	 * Unchecked, not-ignored rows for the checker.
+	 * Not-ignored rows that have not been checked in this scan.
 	 *
-	 * @param int $limit Limit.
+	 * @param int    $limit   Limit.
+	 * @param string $scan_id Current scan id.
 	 * @return array<int,array<string,mixed>>
 	 */
-	public static function unchecked( $limit = 50 ) {
+	public static function unchecked( $limit = 50, $scan_id = '' ) {
 		global $wpdb;
-		$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
-			$wpdb->prepare(
-				"SELECT id, url, url_hash FROM {$wpdb->prefix}iwielc_links WHERE ignored = 0 AND status_group = %s ORDER BY id ASC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-				Status::GROUP_UNCHECKED,
-				(int) $limit
-			),
-			ARRAY_A
-		);
+		if ( '' === $scan_id ) {
+			$state   = self::state();
+			$scan_id = isset( $state['scan_id'] ) ? (string) $state['scan_id'] : '';
+		}
+		if ( '' === $scan_id ) {
+			$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+				$wpdb->prepare(
+					"SELECT id, url, url_hash FROM {$wpdb->prefix}iwielc_links WHERE ignored = 0 AND checked_scan_id IS NULL ORDER BY id ASC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					(int) $limit
+				),
+				ARRAY_A
+			);
+		} else {
+			$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
+				$wpdb->prepare(
+					"SELECT id, url, url_hash FROM {$wpdb->prefix}iwielc_links WHERE ignored = 0 AND (checked_scan_id IS NULL OR checked_scan_id <> %s) ORDER BY id ASC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					$scan_id,
+					(int) $limit
+				),
+				ARRAY_A
+			);
+		}
 		return is_array( $rows ) ? $rows : array();
 	}
 
 	/**
+	 * How many not-ignored rows still need a check in this scan.
+	 *
+	 * @param string $scan_id Current scan id.
 	 * @return int
 	 */
-	public static function unchecked_count() {
+	public static function unchecked_count( $scan_id = '' ) {
 		global $wpdb;
+		if ( '' === $scan_id ) {
+			$state   = self::state();
+			$scan_id = isset( $state['scan_id'] ) ? (string) $state['scan_id'] : '';
+		}
+		if ( '' === $scan_id ) {
+			return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}iwielc_links WHERE ignored = 0 AND checked_scan_id IS NULL" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		}
 		return (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->prefix}iwielc_links WHERE ignored = 0 AND status_group = %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
-				Status::GROUP_UNCHECKED
+				"SELECT COUNT(*) FROM {$wpdb->prefix}iwielc_links WHERE ignored = 0 AND (checked_scan_id IS NULL OR checked_scan_id <> %s)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				$scan_id
 			)
 		);
 	}
 
 	/**
+	 * Mark a row ignored, or put it back on the unchecked list.
+	 *
 	 * @param int  $id     Row id.
 	 * @param bool $ignore Ignore.
 	 * @return void
@@ -227,20 +269,28 @@ final class Store {
 	public static function set_ignored( $id, $ignore ) {
 		global $wpdb;
 		$table = self::table();
+		$data  = array(
+			'ignored'      => $ignore ? 1 : 0,
+			'status_group' => $ignore ? Status::GROUP_IGNORED : Status::GROUP_UNCHECKED,
+		);
+		$fmt   = array( '%d', '%s' );
+		if ( ! $ignore ) {
+			$data['checked_scan_id'] = null;
+			$fmt[]                   = '%s';
+		}
 		$wpdb->update( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$table,
-			array(
-				'ignored'      => $ignore ? 1 : 0,
-				'status_group' => $ignore ? Status::GROUP_IGNORED : Status::GROUP_UNCHECKED,
-			),
+			$data,
 			array( 'id' => (int) $id ),
-			array( '%d', '%s' ),
+			$fmt,
 			array( '%d' )
 		);
 	}
 
 	/**
-	 * @param array<string,string> $args Query args (status_group, s).
+	 * Filtered list of rows for the results table or CSV export.
+	 *
+	 * @param array<string,string> $args Query args (status_group, s, paged, per_page).
 	 * @return array<int,array<string,mixed>>
 	 */
 	public static function query( array $args ) {
@@ -274,6 +324,8 @@ final class Store {
 	}
 
 	/**
+	 * Count of rows matching the results-table filters.
+	 *
 	 * @param array<string,string> $args Query args.
 	 * @return int
 	 */
@@ -301,7 +353,7 @@ final class Store {
 	}
 
 	/**
-	 * Counts per group for tabs.
+	 * Counts per group for the results tabs.
 	 *
 	 * @return array<string,int>
 	 */
@@ -337,6 +389,8 @@ final class Store {
 	}
 
 	/**
+	 * One row by id, or null.
+	 *
 	 * @param int $id Row id.
 	 * @return array<string,mixed>|null
 	 */
@@ -353,32 +407,8 @@ final class Store {
 	}
 
 	/**
-	 * @param string $hash URL hash.
-	 * @return array<string,mixed>|null
-	 */
-	public static function cache_get( $hash ) {
-		$cache = get_option( self::CACHE_OPTION, array() );
-		if ( ! is_array( $cache ) || ! isset( $cache[ $hash ] ) || ! is_array( $cache[ $hash ] ) ) {
-			return null;
-		}
-		return $cache[ $hash ];
-	}
-
-	/**
-	 * @param string              $hash   URL hash.
-	 * @param array<string,mixed> $result Result.
-	 * @return void
-	 */
-	public static function cache_set( $hash, array $result ) {
-		$cache = get_option( self::CACHE_OPTION, array() );
-		if ( ! is_array( $cache ) ) {
-			$cache = array();
-		}
-		$cache[ $hash ] = $result;
-		update_option( self::CACHE_OPTION, $cache, false );
-	}
-
-	/**
+	 * New 24-character scan id.
+	 *
 	 * @return string
 	 */
 	private static function new_scan_id() {

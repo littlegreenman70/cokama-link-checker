@@ -1,6 +1,6 @@
 <?php
 /**
- * www-twin and relative resolution (L6, LC6).
+ * www-twin and relative resolution.
  *
  * @package IWorksIE\LinkChecker
  */
@@ -63,5 +63,41 @@ final class HostTest extends TestCase {
 		$this->assertSame( '', Host::resolve( 'tel:+3531', $base, $home ) );
 		$this->assertSame( '', Host::resolve( 'javascript:void(0)', $base, $home ) );
 		$this->assertSame( '', Host::resolve( '#top', $base, $home ) );
+	}
+
+	/**
+	 * @return void
+	 */
+	public function test_skips_non_http_schemes() {
+		$home = 'https://example.com/';
+		$base = 'https://example.com/page/';
+		$this->assertSame( '', Host::resolve( 'data:text/plain,hi', $base, $home ) );
+		$this->assertSame( '', Host::resolve( 'ftp://files.example.com/a', $base, $home ) );
+		$this->assertSame( '', Host::resolve( 'sms:+3531', $base, $home ) );
+		$this->assertSame( '', Host::resolve( 'skype:echo123', $base, $home ) );
+	}
+
+	/**
+	 * @return void
+	 */
+	public function test_strips_fragment_before_hash_and_resolve() {
+		$home = 'https://example.com/';
+		$got  = Host::resolve( 'https://example.org/page#section', 'https://example.com/page/', $home );
+		$this->assertSame( 'https://example.org/page', $got );
+		$this->assertSame( Host::hash( 'https://example.org/page' ), Host::hash( 'https://example.org/page#section' ) );
+	}
+
+	/**
+	 * @return void
+	 */
+	public function test_join_relative_dot_segments_and_query() {
+		$base = 'https://example.com/a/b/c.html';
+		$this->assertSame( 'https://example.com/a/d', Host::join_relative( $base, '../d' ) );
+		$this->assertSame( 'https://example.com/a/b/e', Host::join_relative( $base, './e' ) );
+		$this->assertSame( 'https://example.com/a/b/c.html?page=2', Host::join_relative( $base, '?page=2' ) );
+		$home = 'https://example.com/';
+		$this->assertSame( 'https://example.com/a/d', Host::resolve( '../d', $base, $home ) );
+		$this->assertSame( 'https://example.com/a/b/e', Host::resolve( './e', $base, $home ) );
+		$this->assertSame( 'https://example.com/a/b/c.html?page=2', Host::resolve( '?page=2', $base, $home ) );
 	}
 }

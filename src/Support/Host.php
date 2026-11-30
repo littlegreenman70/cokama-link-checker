@@ -1,6 +1,6 @@
 <?php
 /**
- * Same-site host matching, including the www twin (L6).
+ * Same-site host matching, URL resolution and hashing.
  *
  * @package IWorksIE\LinkChecker
  */
@@ -60,8 +60,9 @@ final class Host {
 	}
 
 	/**
-	 * Resolve a possibly relative URL against a base, and rewrite same-site www twins
-	 * to the real home host.
+	 * Resolve a possibly relative URL against a base, keep only http(s), strip fragments.
+	 *
+	 * Same-site www twins are rewritten to the real home host.
 	 *
 	 * @param string $url      Link href.
 	 * @param string $base_url Page URL used to resolve relative links.
@@ -73,10 +74,6 @@ final class Host {
 		if ( '' === $url ) {
 			return '';
 		}
-		$lower = strtolower( $url );
-		if ( 0 === strpos( $lower, 'mailto:' ) || 0 === strpos( $lower, 'tel:' ) || 0 === strpos( $lower, 'javascript:' ) ) {
-			return '';
-		}
 		if ( '#' === $url[0] ) {
 			return '';
 		}
@@ -84,16 +81,21 @@ final class Host {
 			$home_parts = self::parse( $home_url );
 			$scheme     = isset( $home_parts['scheme'] ) ? $home_parts['scheme'] : 'https';
 			$url        = $scheme . ':' . $url;
-		} elseif ( ! preg_match( '#^[a-z][a-z0-9+.-]*:#i', $url ) ) {
+		} elseif ( preg_match( '#^([a-z][a-z0-9+.-]*):#i', $url, $matches ) ) {
+			$scheme = strtolower( (string) $matches[1] );
+			if ( 'http' !== $scheme && 'https' !== $scheme ) {
+				return '';
+			}
+		} else {
 			$url = self::join_relative( $base_url, $url );
 		}
 
 		$parts = self::parse( $url );
 		if ( empty( $parts['host'] ) ) {
-			return $url;
+			return self::strip_fragment( $url );
 		}
 		if ( ! self::is_same_site( $url, $home_url ) ) {
-			return self::build_url( $parts );
+			return self::strip_fragment( self::build_url( $parts ) );
 		}
 		$home_parts = self::parse( $home_url );
 		if ( is_array( $home_parts ) && ! empty( $home_parts['host'] ) ) {
@@ -105,42 +107,77 @@ final class Host {
 				unset( $parts['port'] );
 			}
 		}
-		return self::build_url( $parts );
+		return self::strip_fragment( self::build_url( $parts ) );
 	}
 
 	/**
-	 * SHA-256 of a normalised URL for matching rows.
+	 * SHA-256 of a URL with its fragment removed.
 	 *
 	 * @param string $url URL.
 	 * @return string
 	 */
 	public static function hash( $url ) {
-		return hash( 'sha256', $url );
+		return hash( 'sha256', self::strip_fragment( (string) $url ) );
 	}
 
 	/**
-	 * Join a relative path onto a base URL.
+	 * Remove a #fragment from a URL.
+	 *
+	 * @param string $url URL.
+	 * @return string
+	 */
+	public static function strip_fragment( $url ) {
+		$url      = (string) $url;
+		$hash_pos = strpos( $url, '#' );
+		if ( false === $hash_pos ) {
+			return $url;
+		}
+		return substr( $url, 0, $hash_pos );
+	}
+
+	/**
+	 * Join a relative path onto a base URL, including ../, ./ and query-only links.
 	 *
 	 * @param string $base     Base URL.
 	 * @param string $relative Relative path.
 	 * @return string
 	 */
-	private static function join_relative( $base, $relative ) {
+	public static function join_relative( $base, $relative ) {
 		$base_parts = self::parse( $base );
 		if ( empty( $base_parts['scheme'] ) || empty( $base_parts['host'] ) ) {
 			return $relative;
 		}
-		if ( 0 === strpos( $relative, '/' ) ) {
-			$base_parts['path'] = $relative;
-			unset( $base_parts['query'], $base_parts['fragment'] );
+		$split     = self::split_relative( $relative );
+		$path      = $split['path'];
+		$query     = $split['query'];
+		$had_query = $split['had_query'];
+		unset( $base_parts['fragment'] );
+
+		if ( '' === $path && $had_query ) {
+			$base_parts['query'] = $query;
 			return self::build_url( $base_parts );
 		}
+
+		if ( 0 === strpos( $path, '/' ) ) {
+			$base_parts['path'] = self::normalize_path( $path );
+			if ( $had_query ) {
+				$base_parts['query'] = $query;
+			} else {
+				unset( $base_parts['query'] );
+			}
+			return self::build_url( $base_parts );
+		}
+
 		$dir = isset( $base_parts['path'] ) ? $base_parts['path'] : '/';
 		if ( substr( $dir, -1 ) !== '/' ) {
 			$dir = (string) preg_replace( '#/[^/]*$#', '/', $dir );
 		}
-		$base_parts['path'] = $dir . $relative;
-		unset( $base_parts['query'], $base_parts['fragment'] );
+		$base_parts['path'] = self::normalize_path( $dir . $path );
+		if ( $had_query ) {
+			$base_parts['query'] = $query;
+		} else {
+			unset( $base_parts['query'] );
+		}
 		return self::build_url( $base_parts );
 	}
 
@@ -158,6 +195,58 @@ final class Host {
 			$parts = parse_url( $url );
 		}
 		return is_array( $parts ) ? $parts : array();
+	}
+
+	/**
+	 * Split a relative href into path and query, dropping the fragment.
+	 *
+	 * @param string $relative Relative href.
+	 * @return array{path:string,query:string,had_query:bool}
+	 */
+	private static function split_relative( $relative ) {
+		$relative = self::strip_fragment( (string) $relative );
+		$had      = false;
+		$query    = '';
+		$qpos     = strpos( $relative, '?' );
+		if ( false !== $qpos ) {
+			$had      = true;
+			$query    = substr( $relative, $qpos + 1 );
+			$relative = substr( $relative, 0, $qpos );
+		}
+		return array(
+			'path'      => $relative,
+			'query'     => $query,
+			'had_query' => $had,
+		);
+	}
+
+	/**
+	 * Resolve . and .. segments in a path.
+	 *
+	 * @param string $path Path.
+	 * @return string
+	 */
+	private static function normalize_path( $path ) {
+		$trailing = ( '' !== $path && '/' === substr( $path, -1 ) );
+		$parts    = explode( '/', $path );
+		$stack    = array();
+		foreach ( $parts as $seg ) {
+			if ( '.' === $seg || '' === $seg ) {
+				continue;
+			}
+			if ( '..' === $seg ) {
+				if ( ! empty( $stack ) ) {
+					array_pop( $stack );
+				}
+				continue;
+			}
+			$stack[] = $seg;
+		}
+		$out = '/' . implode( '/', $stack );
+		if ( $trailing && '/' !== $out ) {
+			$out .= '/';
+		}
+		return $out;
 	}
 
 	/**

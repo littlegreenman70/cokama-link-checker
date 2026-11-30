@@ -35,4 +35,14 @@ final class ExtractorTest extends TestCase {
 		$this->assertCount( 1, $got );
 		$this->assertSame( 'https://example.org/out', $got[0]['url'] );
 	}
+
+	/**
+	 * @return void
+	 */
+	public function test_strips_fragment_from_href() {
+		$html = '<p><a href="https://example.org/out#section">Out</a></p>';
+		$got  = Extractor::from_html( $html, 'https://example.com/page/', 'https://example.com/' );
+		$this->assertCount( 1, $got );
+		$this->assertSame( 'https://example.org/out', $got[0]['url'] );
+	}
 }

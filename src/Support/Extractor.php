@@ -1,6 +1,6 @@
 <?php
 /**
- * Pull hrefs out of HTML (blocks and classic).
+ * Pull hrefs out of HTML (blocks and classic). Fragments are stripped by Host::resolve.
  *
  * @package IWorksIE\LinkChecker
  */
@@ -13,6 +13,8 @@ namespace IWorksIE\LinkChecker\Support;
 final class Extractor {
 
 	/**
+	 * Collect unique http(s) links from HTML.
+	 *
 	 * @param string $html     HTML (block markup or classic).
 	 * @param string $base_url Permalink used to resolve relative hrefs.
 	 * @param string $home_url Site home URL.
@@ -56,6 +58,8 @@ final class Extractor {
 	}
 
 	/**
+	 * Trim and cap anchor text at 255 characters.
+	 *
 	 * @param string $text Anchor text.
 	 * @return string
 	 */

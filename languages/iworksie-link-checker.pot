@@ -2,14 +2,14 @@
 # This file is distributed under the GPL-2.0-or-later.
 msgid ""
 msgstr ""
-"Project-Id-Version: iWorks.ie Gentle Link Checker 1.0.0\n"
+"Project-Id-Version: iWorks.ie Gentle Link Checker 1.0.1\n"
 "Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/iworksie-link-checker\n"
 "Last-Translator: FULL NAME <EMAIL@ADDRESS>\n"
 "Language-Team: LANGUAGE <LL@li.org>\n"
 "MIME-Version: 1.0\n"
 "Content-Type: text/plain; charset=UTF-8\n"
 "Content-Transfer-Encoding: 8bit\n"
-"POT-Creation-Date: 2026-11-29T19:26:55+00:00\n"
+"POT-Creation-Date: 2026-11-30T15:11:52+00:00\n"
 "PO-Revision-Date: YEAR-MO-DA HO:MI+ZONE\n"
 "X-Generator: WP-CLI 2.12.0\n"
 "X-Domain: iworksie-link-checker\n"
@@ -59,231 +59,245 @@ msgstr ""
 msgid "iWorks.ie Gentle Link Checker could not load its shared tools library."
 msgstr ""
 
-#: src/Admin/Ajax.php:94
+#: src/Admin/Ajax.php:110
 msgid "That link is no longer in the list. Run a scan again."
 msgstr ""
 
-#: src/Admin/Ajax.php:125
+#: src/Admin/Ajax.php:146
 msgid "You do not have permission to run the link checker."
 msgstr ""
 
-#: src/Admin/LinksTable.php:39
+#: src/Admin/LinksTable.php:38
 msgid "URL"
 msgstr ""
 
-#: src/Admin/LinksTable.php:40
+#: src/Admin/LinksTable.php:39
 msgid "Status"
 msgstr ""
 
-#: src/Admin/LinksTable.php:41
+#: src/Admin/LinksTable.php:40
 msgid "Anchor"
 msgstr ""
 
-#: src/Admin/LinksTable.php:42
+#: src/Admin/LinksTable.php:41
 msgid "In"
 msgstr ""
 
-#: src/Admin/LinksTable.php:43
+#: src/Admin/LinksTable.php:42
 msgid "Last checked"
 msgstr ""
 
-#: src/Admin/LinksTable.php:62
+#: src/Admin/LinksTable.php:65
 msgid "All"
 msgstr ""
 
-#: src/Admin/LinksTable.php:121
+#: src/Admin/LinksTable.php:128
 msgid "Recheck"
 msgstr ""
 
-#: src/Admin/LinksTable.php:124
+#: src/Admin/LinksTable.php:131
 msgid "Stop ignoring"
 msgstr ""
 
-#: src/Admin/LinksTable.php:126
+#: src/Admin/LinksTable.php:133
 msgid "Ignore"
 msgstr ""
 
-#: src/Admin/LinksTable.php:165
+#: src/Admin/LinksTable.php:178
 msgid "Menu item"
 msgstr ""
 
-#: src/Admin/LinksTable.php:177
+#: src/Admin/LinksTable.php:190
 msgid "Edit"
 msgstr ""
 
-#: src/Admin/LinksTable.php:180
+#: src/Admin/LinksTable.php:193
 msgid "View"
 msgstr ""
 
-#: src/Admin/Screens.php:46
-#: src/Admin/Screens.php:169
-#: src/Admin/Screens.php:201
+#: src/Admin/Screens.php:54
+#: src/Admin/Screens.php:191
+#: src/Admin/Screens.php:225
 msgid "Sorry, you are not allowed to access this page."
 msgstr ""
 
-#: src/Admin/Screens.php:54
+#: src/Admin/Screens.php:62
 msgid "Scan"
 msgstr ""
 
-#: src/Admin/Screens.php:55
+#: src/Admin/Screens.php:63
 msgid "Results"
 msgstr ""
 
-#: src/Admin/Screens.php:56
+#: src/Admin/Screens.php:64
 msgid "Settings"
 msgstr ""
 
-#: src/Admin/Screens.php:81
+#: src/Admin/Screens.php:69
+msgid "Settings saved."
+msgstr ""
+
+#: src/Admin/Screens.php:94
 msgid "Checks links in small batches of five, with a one-second pause between batches, so shared hosting stays happy. It never edits your posts."
 msgstr ""
 
-#: src/Admin/Screens.php:82
+#: src/Admin/Screens.php:95
 msgid "Not running."
 msgstr ""
 
-#: src/Admin/Screens.php:86
+#: src/Admin/Screens.php:99
 msgid "Start scan"
 msgstr ""
 
-#: src/Admin/Screens.php:87
+#: src/Admin/Screens.php:100
 msgid "Pause"
 msgstr ""
 
-#: src/Admin/Screens.php:88
+#: src/Admin/Screens.php:101
 msgid "Resume"
 msgstr ""
 
-#: src/Admin/Screens.php:91
+#: src/Admin/Screens.php:104
 msgid "A scan is already in progress. Resume to continue from where it stopped."
 msgstr ""
 
-#: src/Admin/Screens.php:110
+#: src/Admin/Screens.php:128
 msgid "Search URLs or anchors"
 msgstr ""
 
-#: src/Admin/Screens.php:118
+#: src/Admin/Screens.php:136
 msgid "Export this view as CSV"
 msgstr ""
 
-#: src/Admin/Screens.php:132
+#: src/Admin/Screens.php:152
 msgid "Post types to scan"
 msgstr ""
 
-#: src/Admin/Screens.php:141
+#: src/Admin/Screens.php:161
 msgid "Post statuses"
 msgstr ""
 
-#: src/Admin/Screens.php:143
+#: src/Admin/Screens.php:163
 msgid "Published"
 msgstr ""
 
-#: src/Admin/Screens.php:144
+#: src/Admin/Screens.php:164
 msgid "Draft"
 msgstr ""
 
-#: src/Admin/Screens.php:145
+#: src/Admin/Screens.php:165
 msgid "Private"
 msgstr ""
 
-#: src/Admin/Screens.php:154
+#: src/Admin/Screens.php:174
 msgid "Custom fields"
 msgstr ""
 
-#: src/Admin/Screens.php:154
+#: src/Admin/Screens.php:174
 msgid "Also scan custom field values (off by default)."
 msgstr ""
 
-#: src/Admin/Screens.php:155
+#: src/Admin/Screens.php:175
 msgid "Menus"
 msgstr ""
 
-#: src/Admin/Screens.php:155
+#: src/Admin/Screens.php:175
 msgid "Scan custom links in menus (on by default)."
 msgstr ""
 
-#: src/Admin/Screens.php:156
+#: src/Admin/Screens.php:176
 msgid "Weekly background scan"
 msgstr ""
 
-#: src/Admin/Screens.php:157
+#: src/Admin/Screens.php:177
 msgid "Once a week, check five links every five minutes until finished (off by default)."
 msgstr ""
 
-#: src/Admin/Screens.php:160
+#: src/Admin/Screens.php:180
 msgid "Save settings"
 msgstr ""
 
-#: src/Plugin.php:64
+#: src/Plugin.php:75
 msgid "Gentle Link Checker"
 msgstr ""
 
-#: src/Plugin.php:69
+#: src/Plugin.php:80
 msgid "Checks links in small batches and lists broken, redirected and blocked ones. Never edits your content."
 msgstr ""
 
-#: src/Plugin.php:71
+#: src/Plugin.php:82
 msgid "Gentle on shared hosting: five links at a time, with a pause in between."
 msgstr ""
 
-#: src/Plugin.php:73
+#: src/Plugin.php:84
 msgid "Rather someone kept your links working for you? iWorks can look after your site on a yearly plan →"
 msgstr ""
 
-#: src/Plugin.php:80
-#: src/Plugin.php:81
+#: src/Plugin.php:91
+#: src/Plugin.php:92
 msgid "Link Checker"
 msgstr ""
 
-#: src/Plugin.php:114
+#: src/Plugin.php:128
 msgid "Checking links…"
 msgstr ""
 
-#: src/Plugin.php:115
+#: src/Plugin.php:129
 msgid "Collecting links from your pages…"
 msgstr ""
 
-#: src/Plugin.php:116
+#: src/Plugin.php:130
 msgid "Checking a small batch of links…"
 msgstr ""
 
-#: src/Plugin.php:117
+#: src/Plugin.php:131
 msgid "Scan finished."
 msgstr ""
 
-#: src/Plugin.php:118
+#: src/Plugin.php:132
 msgid "Paused. Click Resume to continue from here."
 msgstr ""
 
-#: src/Plugin.php:119
+#: src/Plugin.php:133
+#: src/Support/Scanner.php:28
+msgid "Another check is already running. Trying again shortly."
+msgstr ""
+
+#: src/Plugin.php:134
 msgid "The scan stopped because the request failed. Check you are still logged in, then click Resume. If this keeps happening, try a smaller site or ask your host about the PHP time limit."
 msgstr ""
 
-#: src/Plugin.php:120
+#: src/Plugin.php:135
 msgid "Your login session expired. Refresh this page, then click Resume. The scan will continue from where it stopped."
 msgstr ""
 
-#: src/Plugin.php:121
+#: src/Plugin.php:136
 msgid "The server took too long to answer. Click Resume to try the same batch again."
 msgstr ""
 
-#: src/Plugin.php:122
+#: src/Plugin.php:137
 msgid "The server returned an error (HTTP 500). Click Resume. If it happens again, look in wp-content/debug.log."
 msgstr ""
 
-#: src/Support/Scanner.php:28
+#: src/Plugin.php:138
+msgid "Could not update that ignore setting. Check you are still logged in, then try again."
+msgstr ""
+
+#: src/Support/Scanner.php:47
+#: src/Support/Scanner.php:280
 msgid "Paused."
 msgstr ""
 
-#: src/Support/Scheduler.php:39
+#: src/Support/Scheduler.php:43
 msgid "Every five minutes (iWorks.ie Link Checker)"
 msgstr ""
 
-#: src/Support/Scheduler.php:101
+#: src/Support/Scheduler.php:123
 msgid "Not scheduled."
 msgstr ""
 
 #. translators: %s: local datetime
-#: src/Support/Scheduler.php:105
+#: src/Support/Scheduler.php:127
 #, php-format
 msgid "Next weekly scan: %s"
 msgstr ""

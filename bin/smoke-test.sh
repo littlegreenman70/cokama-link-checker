@@ -66,7 +66,7 @@ docker cp "$BUILD" "$WP:/var/www/html/wp-content/plugins/iworksie-link-checker"
 docker exec "$WP" chown -R www-data:www-data /var/www/html/wp-content/plugins
 
 if wp plugin activate iworksie-link-checker >/dev/null; then pass "activates"; else fail "activate"; fi
-if [ "$(wp plugin get iworksie-link-checker --field=version)" = "1.0.0" ]; then pass "version 1.0.0"; else fail "version"; fi
+if [ "$(wp plugin get iworksie-link-checker --field=version)" = "1.0.1" ]; then pass "version 1.0.1"; else fail "version"; fi
 
 TABLE="$(wp eval 'global $wpdb; echo (string) $wpdb->get_var( $wpdb->prepare( "SHOW TABLES LIKE %s", $wpdb->prefix . "iwielc_links" ) );')"
 if [ -n "$TABLE" ]; then pass "creates links table"; else fail "links table missing"; fi

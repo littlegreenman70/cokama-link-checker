@@ -15,3 +15,15 @@
 - Installed on www.iworks.new from the zip, version 1.0.0, no `.git`.
 - Playwright screenshots in `~/Downloads/iworks-new-plugins/screens/iworksie-link-checker/`.
 - Next: push, wait for CI green on the final commit, then Stage 1 gate for this plugin.
+
+## 2026-11-30
+
+- Working on review fixes for 1.0.1 on branch `claude/iworksie-link-checker-1.0.0` (PR #1, not merged).
+- Finding 1: `checked_scan_id` so every scan re-checks existing links.
+- Finding 2: redirects graded by final status.
+- Finding 3: keep text domain; `SUBMISSION-NOTES.md` (not in the zip).
+- Finding 4: GET fallback after any HEAD 4xx.
+- Finding 5: tick lock, UNIQUE `(post_id, url_hash)`, weekly scan will not restart a running scan.
+- Finding 6 and 13: CSV formula prefix and unbounded batched export.
+- Finding 7: dropped `iwielc_url_cache`.
+- Findings 8-12, 14-15: schemes, fragments, join_relative, JS notices, multisite uninstall, settings saved notice, phpcs summaries, version 1.0.1.

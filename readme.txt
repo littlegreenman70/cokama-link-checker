@@ -4,7 +4,7 @@ Tags: broken links, link checker, seo, 404, crawl
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -16,17 +16,18 @@ iWorks.ie Gentle Link Checker looks through your posts and pages for links, then
 
 **Nothing locked, no Pro version.** The full checker is in this plugin.
 
-It never edits your posts. Version 1.0.0 does not rewrite URLs in content. You get a list with Recheck, Ignore and a CSV export, plus Edit and View links for the post each URL sits in.
+It never edits your posts. It does not rewrite URLs in content. You get a list with Recheck, Ignore and a CSV export, plus Edit and View links for the post each URL sits in.
 
 = What it does =
 
 * Collects links in batches of 50 posts so large sites do not time out
 * Checks five URLs per request, with a one-second pause between batches
-* Sends a HEAD request first, then GET if needed, through WordPress's safe HTTP API (private and local IPs are blocked)
+* Sends a HEAD request first, then a small GET if HEAD returns any 4xx or is not useful, through WordPress's safe HTTP API (private and local IPs are blocked)
 * Limits itself to two requests per host in each batch, and fetches each unique URL once per scan
-* Treats 404 and 410 as broken, 5xx as server errors, 401/403/429 as "Couldn't verify" (many sites block bots), and 301/302/307/308 as redirected
-* Checks relative and same-site links, including the www twin of your home host
-* Optional weekly background scan (off by default)
+* Treats 404 and 410 as broken, 5xx as server errors, 401/403/429 as "Couldn't verify" (many sites block bots)
+* Grades redirects by where they end up: a 301 that finishes at a 200 is Redirected; a 301 that finishes at a 404 is Broken
+* Checks relative and same-site http(s) links, including the www twin of your home host
+* Optional weekly background scan that re-checks every stored link (off by default)
 
 More free plugins and help from iWorks: https://iworks.ie/wp-tools/
 
@@ -40,7 +41,7 @@ More free plugins and help from iWorks: https://iworks.ie/wp-tools/
 
 = Does this change my posts? =
 
-No. It only reads them. There is no automatic find-and-replace in 1.0.0.
+No. It only reads them. There is no automatic find-and-replace in this version.
 
 = Why is a link marked "Couldn't verify" instead of broken? =
 
@@ -52,14 +53,24 @@ Yes. There is no paid upgrade inside this plugin.
 
 == External services ==
 
-This plugin contacts each URL linked from your content to check it. It sends a HEAD request (and a GET of at most 32 KB if HEAD is not useful) with the User-Agent `iWorks.ie Link Checker/1.0 (+https://iworks.ie/wp-tools/link-checker/)`. That happens only when you run a scan, when a weekly scan you switched on is running, or when you click Recheck. Nothing is sent to iWorks.
+This plugin contacts each URL linked from your content to check it. It sends a HEAD request (and a GET of at most 32 KB if HEAD returns any 4xx or is not useful) with the User-Agent `iWorks.ie Link Checker/1.0.1 (+https://iworks.ie/wp-tools/link-checker/)`. That happens only when you run a scan, when a weekly scan you switched on is running, or when you click Recheck. Nothing is sent to iWorks.
 
 == Changelog ==
+
+= 1.0.1 =
+* Each scan re-checks every stored link, so the weekly scan is useful after the first run.
+* Redirects are graded by the final status (a 301 that ends at a 404 is Broken).
+* HEAD 4xx responses fall back to a small GET before the result is stored.
+* Duplicate rows are prevented, scan ticks take a short lock, and a weekly scan will not restart a scan that is already running.
+* CSV export no longer stops at 5,000 rows and prefixes formula-like cells so spreadsheets treat them as text.
 
 = 1.0.0 =
 * First public release.
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Re-checks existing links on every scan, grades redirects by their final status, and upgrades the results table.
 
 = 1.0.0 =
 First public release.

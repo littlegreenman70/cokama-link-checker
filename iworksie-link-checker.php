@@ -3,7 +3,7 @@
  * Plugin Name:       iWorks.ie Gentle Link Checker
  * Plugin URI:        https://iworks.ie/wp-tools/link-checker/
  * Description:       Checks links on your pages in small batches and lists broken, redirected and blocked ones. It never edits your content.
- * Version:           1.0.0
+ * Version:           1.0.1
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks.ie
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'IWIELC_VERSION', '1.0.0' );
+define( 'IWIELC_VERSION', '1.0.1' );
 define( 'IWIELC_FILE', __FILE__ );
 define( 'IWIELC_PATH', plugin_dir_path( __FILE__ ) );
 define( 'IWIELC_URL', plugin_dir_url( __FILE__ ) );

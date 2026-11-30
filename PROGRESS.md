@@ -6,7 +6,7 @@
 - Branch `claude/iworksie-link-checker-1.0.0` from main (README + LICENSE only on main).
 - Scaffolded from the existing suite plugin layout (composer, Strauss, CI, phpcs, phpstan, phpunit).
 - Built LC1–LC11. PR #1 opened (not merged).
-- Head after resume/error and status-group fixes: pending push.
+- Final commit `bde328077e70320e791f05fd0623a710c584b0a5`. CI all green. PR #1 not merged.
 - Readme `== External services ==` is a top-level section.
 - Transport `other`/`blocked` grouped as Couldn't verify (L13), not Broken.
 - Resume stays available after a failed AJAX start, and on reload if a scan is in progress (LC10).

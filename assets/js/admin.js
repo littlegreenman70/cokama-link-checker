@@ -1,13 +1,13 @@
 (function ($) {
 	'use strict';
 
-	var cfg = window.iwielcAdmin || {};
+	var cfg = window.cokama_lcAdmin || {};
 	var running = false;
 	var timer = null;
 	var lastPercent = 0;
 
 	function noticeEl() {
-		return document.getElementById('iwielc-error');
+		return document.getElementById('cokama-lc-error');
 	}
 
 	function showError(message) {
@@ -34,8 +34,8 @@
 
 	function setBar(percent, label) {
 		lastPercent = percent;
-		var bar = document.getElementById('iwielc-bar');
-		var lab = document.getElementById('iwielc-progress-label');
+		var bar = document.getElementById('cokama-lc-bar');
+		var lab = document.getElementById('cokama-lc-progress-label');
 		if (lab) {
 			lab.textContent = label;
 		}
@@ -49,9 +49,9 @@
 	}
 
 	function setButtons(state) {
-		var start = document.getElementById('iwielc-start');
-		var pause = document.getElementById('iwielc-pause');
-		var resume = document.getElementById('iwielc-resume');
+		var start = document.getElementById('cokama-lc-start');
+		var pause = document.getElementById('cokama-lc-pause');
+		var resume = document.getElementById('cokama-lc-resume');
 		if (!start) {
 			return;
 		}
@@ -143,7 +143,7 @@
 		if (!running) {
 			return;
 		}
-		post('iwielc_scan_tick')
+		post('cokama_lc_scan_tick')
 			.done(function (res) {
 				if (!res || !res.success) {
 					running = false;
@@ -173,11 +173,11 @@
 			}
 		}
 
-		$('#iwielc-start').on('click', function () {
+		$('#cokama-lc-start').on('click', function () {
 			hideError();
 			running = true;
 			setButtons('running');
-			post('iwielc_scan_start')
+			post('cokama_lc_scan_start')
 				.done(function (res) {
 					if (!res || !res.success) {
 						running = false;
@@ -194,21 +194,21 @@
 				});
 		});
 
-		$('#iwielc-pause').on('click', function () {
+		$('#cokama-lc-pause').on('click', function () {
 			running = false;
 			if (timer) {
 				window.clearTimeout(timer);
 			}
-			post('iwielc_scan_pause');
+			post('cokama_lc_scan_pause');
 			setButtons('paused');
 			setBar(lastPercent, (cfg.strings && cfg.strings.paused) || '');
 		});
 
-		$('#iwielc-resume').on('click', function () {
+		$('#cokama-lc-resume').on('click', function () {
 			hideError();
 			running = true;
 			setButtons('running');
-			post('iwielc_scan_resume')
+			post('cokama_lc_scan_resume')
 				.done(function (res) {
 					if (res && res.success) {
 						handleTick(res.data || {});
@@ -223,10 +223,10 @@
 				});
 		});
 
-		$(document).on('click', '[data-iwielc-recheck]', function () {
-			var id = $(this).data('iwielc-recheck');
+		$(document).on('click', '[data-cokama-lc-recheck]', function () {
+			var id = $(this).data('cokama-lc-recheck');
 			hideError();
-			post('iwielc_recheck', { id: id })
+			post('cokama_lc_recheck', { id: id })
 				.done(function () {
 					window.location.reload();
 				})
@@ -235,9 +235,9 @@
 				});
 		});
 
-		$(document).on('click', '[data-iwielc-ignore]', function () {
+		$(document).on('click', '[data-cokama-lc-ignore]', function () {
 			hideError();
-			post('iwielc_ignore', { id: $(this).data('iwielc-ignore'), ignore: 1 })
+			post('cokama_lc_ignore', { id: $(this).data('cokama-lc-ignore'), ignore: 1 })
 				.done(function () {
 					window.location.reload();
 				})
@@ -246,9 +246,9 @@
 				});
 		});
 
-		$(document).on('click', '[data-iwielc-unignore]', function () {
+		$(document).on('click', '[data-cokama-lc-unignore]', function () {
 			hideError();
-			post('iwielc_ignore', { id: $(this).data('iwielc-unignore'), ignore: 0 })
+			post('cokama_lc_ignore', { id: $(this).data('cokama-lc-unignore'), ignore: 0 })
 				.done(function () {
 					window.location.reload();
 				})

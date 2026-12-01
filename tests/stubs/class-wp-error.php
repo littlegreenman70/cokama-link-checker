@@ -2,7 +2,7 @@
 /**
  * Minimal WP_Error for unit tests that run without WordPress.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
 if ( ! class_exists( 'WP_Error', false ) ) {

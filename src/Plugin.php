@@ -2,17 +2,17 @@
 /**
  * Plugin bootstrap.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker;
+namespace Cokama\LinkChecker;
 
-use IWorksIE\LinkChecker\Admin\Ajax;
-use IWorksIE\LinkChecker\Admin\Screens;
-use IWorksIE\LinkChecker\Support\Installer;
-use IWorksIE\LinkChecker\Support\Scanner;
-use IWorksIE\LinkChecker\Support\Scheduler;
-use IWorksIE\LinkChecker\Vendor\IWorksIE\Core\Core;
+use Cokama\LinkChecker\Admin\Ajax;
+use Cokama\LinkChecker\Admin\Screens;
+use Cokama\LinkChecker\Support\Installer;
+use Cokama\LinkChecker\Support\Scanner;
+use Cokama\LinkChecker\Support\Scheduler;
+use Cokama\LinkChecker\Vendor\Cokama\Core\Core;
 
 /**
  * Singleton plugin entry.
@@ -69,28 +69,28 @@ final class Plugin {
 
 		$this->core = Core::boot(
 			array(
-				'plugin_file'   => IWIELC_FILE,
-				'slug'          => 'iworksie-link-checker',
-				'prefix'        => 'iwielc',
-				'name'          => __( 'Gentle Link Checker', 'iworksie-link-checker' ),
-				'version'       => IWIELC_VERSION,
-				'text_domain'   => 'iworksie-link-checker',
+				'plugin_file'   => COKAMA_LC_FILE,
+				'slug'          => 'cokama-link-checker',
+				'prefix'        => 'cokama_lc',
+				'name'          => __( 'Cokama Link Checker', 'cokama-link-checker' ),
+				'version'       => COKAMA_LC_VERSION,
+				'text_domain'   => 'cokama-link-checker',
 				'capability'    => 'manage_options',
-				'wporg_url'     => 'https://wordpress.org/plugins/iworksie-link-checker/',
-				'description'   => __( 'Checks links in small batches and lists broken, redirected and blocked ones. Never edits your content.', 'iworksie-link-checker' ),
+				'wporg_url'     => 'https://wordpress.org/plugins/cokama-link-checker/',
+				'description'   => __( 'Checks links in small batches and lists broken, redirected and blocked ones. Never edits your content.', 'cokama-link-checker' ),
 				'icon'          => 'dashicons-admin-links',
-				'tagline'       => __( 'Gentle on shared hosting: five links at a time, with a pause in between.', 'iworksie-link-checker' ),
+				'tagline'       => __( 'Gentle on shared hosting: five links at a time, with a pause in between.', 'cokama-link-checker' ),
 				'site_page_url' => 'https://iworks.ie/wp-tools/link-checker/',
-				'service_line'  => __( 'Rather someone kept your links working for you? iWorks can look after your site on a yearly plan →', 'iworksie-link-checker' ),
+				'service_line'  => __( 'Rather someone kept your links working for you? iWorks Ireland can look after your site on a yearly plan →', 'cokama-link-checker' ),
 			)
 		);
 
 		$screens = new Screens( $this->core );
 		$screens->hooks();
 		$this->core->menu()->add_submenu(
-			__( 'Link Checker', 'iworksie-link-checker' ),
-			__( 'Link Checker', 'iworksie-link-checker' ),
-			'iworksie-link-checker',
+			__( 'Link Checker', 'cokama-link-checker' ),
+			__( 'Link Checker', 'cokama-link-checker' ),
+			'cokama-link-checker',
 			array( $screens, 'render' )
 		);
 
@@ -106,44 +106,44 @@ final class Plugin {
 	 * @return void
 	 */
 	public function enqueue_assets( $hook ) {
-		if ( null === $this->core || false === strpos( (string) $hook, 'iworksie-link-checker' ) ) {
+		if ( null === $this->core || false === strpos( (string) $hook, 'cokama-link-checker' ) ) {
 			return;
 		}
 		wp_enqueue_script(
-			'iwielc-admin',
-			IWIELC_URL . 'assets/js/admin.js',
-			array( 'jquery', 'iwielc-iwt-core' ),
-			IWIELC_VERSION,
+			'cokama-lc-admin',
+			COKAMA_LC_URL . 'assets/js/admin.js',
+			array( 'jquery', 'cokama-lc-iwt-core' ),
+			COKAMA_LC_VERSION,
 			true
 		);
 		wp_localize_script(
-			'iwielc-admin',
-			'iwielcAdmin',
+			'cokama-lc-admin',
+			'cokama_lcAdmin',
 			array(
 				'ajaxUrl' => admin_url( 'admin-ajax.php' ),
-				'nonce'   => wp_create_nonce( 'iwielc_scan' ),
+				'nonce'   => wp_create_nonce( 'cokama_lc_scan' ),
 				'pauseMs' => 1000,
 				'initial' => Scanner::status(),
 				'strings' => array(
-					'running'      => __( 'Checking links…', 'iworksie-link-checker' ),
-					'extracting'   => __( 'Collecting links from your pages…', 'iworksie-link-checker' ),
-					'checking'     => __( 'Checking a small batch of links…', 'iworksie-link-checker' ),
-					'done'         => __( 'Scan finished.', 'iworksie-link-checker' ),
-					'paused'       => __( 'Paused. Click Resume to continue from here.', 'iworksie-link-checker' ),
-					'busy'         => __( 'Another check is already running. Trying again shortly.', 'iworksie-link-checker' ),
-					'ajaxFailed'   => __( 'The scan stopped because the request failed. Check you are still logged in, then click Resume. If this keeps happening, try a smaller site or ask your host about the PHP time limit.', 'iworksie-link-checker' ),
-					'nonceFailed'  => __( 'Your login session expired. Refresh this page, then click Resume. The scan will continue from where it stopped.', 'iworksie-link-checker' ),
-					'timeout'      => __( 'The server took too long to answer. Click Resume to try the same batch again.', 'iworksie-link-checker' ),
-					'server'       => __( 'The server returned an error (HTTP 500). Click Resume. If it happens again, look in wp-content/debug.log.', 'iworksie-link-checker' ),
-					'ignoreFailed' => __( 'Could not update that ignore setting. Check you are still logged in, then try again.', 'iworksie-link-checker' ),
+					'running'      => __( 'Checking links…', 'cokama-link-checker' ),
+					'extracting'   => __( 'Collecting links from your pages…', 'cokama-link-checker' ),
+					'checking'     => __( 'Checking a small batch of links…', 'cokama-link-checker' ),
+					'done'         => __( 'Scan finished.', 'cokama-link-checker' ),
+					'paused'       => __( 'Paused. Click Resume to continue from here.', 'cokama-link-checker' ),
+					'busy'         => __( 'Another check is already running. Trying again shortly.', 'cokama-link-checker' ),
+					'ajaxFailed'   => __( 'The scan stopped because the request failed. Check you are still logged in, then click Resume. If this keeps happening, try a smaller site or ask your host about the PHP time limit.', 'cokama-link-checker' ),
+					'nonceFailed'  => __( 'Your login session expired. Refresh this page, then click Resume. The scan will continue from where it stopped.', 'cokama-link-checker' ),
+					'timeout'      => __( 'The server took too long to answer. Click Resume to try the same batch again.', 'cokama-link-checker' ),
+					'server'       => __( 'The server returned an error (HTTP 500). Click Resume. If it happens again, look in wp-content/debug.log.', 'cokama-link-checker' ),
+					'ignoreFailed' => __( 'Could not update that ignore setting. Check you are still logged in, then try again.', 'cokama-link-checker' ),
 				),
 			)
 		);
 		wp_enqueue_style(
-			'iwielc-admin',
-			IWIELC_URL . 'assets/css/admin.css',
-			array( 'iwielc-iwt-core' ),
-			IWIELC_VERSION
+			'cokama-lc-admin',
+			COKAMA_LC_URL . 'assets/css/admin.css',
+			array( 'cokama-lc-iwt-core' ),
+			COKAMA_LC_VERSION
 		);
 	}
 }

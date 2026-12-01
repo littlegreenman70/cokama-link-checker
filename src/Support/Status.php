@@ -2,10 +2,10 @@
 /**
  * Honest status groups for HTTP codes and transport errors.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Support;
+namespace Cokama\LinkChecker\Support;
 
 /**
  * Maps HTTP codes and transport errors to UI groups.
@@ -90,19 +90,19 @@ final class Status {
 	public static function label( $group ) {
 		switch ( $group ) {
 			case self::GROUP_OK:
-				return __( 'OK', 'iworksie-link-checker' );
+				return __( 'OK', 'cokama-link-checker' );
 			case self::GROUP_BROKEN:
-				return __( 'Broken', 'iworksie-link-checker' );
+				return __( 'Broken', 'cokama-link-checker' );
 			case self::GROUP_SERVER:
-				return __( 'Server error', 'iworksie-link-checker' );
+				return __( 'Server error', 'cokama-link-checker' );
 			case self::GROUP_UNVERIFIED:
-				return __( "Couldn't verify", 'iworksie-link-checker' );
+				return __( "Couldn't verify", 'cokama-link-checker' );
 			case self::GROUP_REDIRECTED:
-				return __( 'Redirected', 'iworksie-link-checker' );
+				return __( 'Redirected', 'cokama-link-checker' );
 			case self::GROUP_IGNORED:
-				return __( 'Ignored', 'iworksie-link-checker' );
+				return __( 'Ignored', 'cokama-link-checker' );
 			default:
-				return __( 'Not checked yet', 'iworksie-link-checker' );
+				return __( 'Not checked yet', 'cokama-link-checker' );
 		}
 	}
 }

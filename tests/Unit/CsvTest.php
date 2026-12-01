@@ -2,16 +2,16 @@
 /**
  * CSV formula injection prefix.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Tests\Unit;
+namespace Cokama\LinkChecker\Tests\Unit;
 
-use IWorksIE\LinkChecker\Support\Csv;
+use Cokama\LinkChecker\Support\Csv;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\LinkChecker\Support\Csv
+ * @covers \Cokama\LinkChecker\Support\Csv
  */
 final class CsvTest extends TestCase {
 

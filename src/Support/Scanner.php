@@ -2,10 +2,10 @@
 /**
  * Extract and check orchestration for one AJAX or cron tick.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Support;
+namespace Cokama\LinkChecker\Support;
 
 /**
  * One AJAX / cron tick of a scan.
@@ -13,7 +13,7 @@ namespace IWorksIE\LinkChecker\Support;
 final class Scanner {
 
 	const EXTRACT_BATCH = 50;
-	const LOCK_OPTION   = 'iwielc_tick_lock';
+	const LOCK_OPTION   = 'cokama_lc_tick_lock';
 	const LOCK_TTL      = 60;
 
 	/**
@@ -25,7 +25,7 @@ final class Scanner {
 		if ( ! self::acquire_lock() ) {
 			$out            = self::status();
 			$out['busy']    = true;
-			$out['message'] = __( 'Another check is already running. Trying again shortly.', 'iworksie-link-checker' );
+			$out['message'] = __( 'Another check is already running. Trying again shortly.', 'cokama-link-checker' );
 			return $out;
 		}
 		try {
@@ -44,7 +44,7 @@ final class Scanner {
 		$state = Store::state();
 		$msg   = '';
 		if ( ! empty( $state['paused'] ) ) {
-			$msg = __( 'Paused.', 'iworksie-link-checker' );
+			$msg = __( 'Paused.', 'cokama-link-checker' );
 		}
 		return self::payload( $state, $msg );
 	}
@@ -277,7 +277,7 @@ final class Scanner {
 			$state = Store::start_scan();
 		}
 		if ( ! empty( $state['paused'] ) ) {
-			return self::payload( $state, __( 'Paused.', 'iworksie-link-checker' ) );
+			return self::payload( $state, __( 'Paused.', 'cokama-link-checker' ) );
 		}
 
 		$phase = (string) $state['phase'];

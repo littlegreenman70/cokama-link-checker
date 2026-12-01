@@ -5,7 +5,7 @@ parameters:
 	level: 6
 	treatPhpDocTypesAsCertain: false
 	paths:
-		- iworksie-link-checker.php
+		- cokama-link-checker.php
 		- uninstall.php
 		- src
 	bootstrapFiles:

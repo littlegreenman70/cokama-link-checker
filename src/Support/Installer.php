@@ -2,19 +2,19 @@
 /**
  * Table install, upgrade (dbDelta) and network activation.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Support;
+namespace Cokama\LinkChecker\Support;
 
 /**
- * Creates and upgrades `{$wpdb->prefix}iwielc_links`.
+ * Creates and upgrades `{$wpdb->prefix}cokama_lc_links`.
  */
 final class Installer {
 
 	const DB_VERSION        = '1.0.1';
-	const DB_VERSION_OPTION = 'iwielc_db_version';
-	const CACHE_OPTION      = 'iwielc_url_cache';
+	const DB_VERSION_OPTION = 'cokama_lc_db_version';
+	const CACHE_OPTION      = 'cokama_lc_url_cache';
 
 	/**
 	 * Run install on every site when network-activated.
@@ -136,7 +136,7 @@ final class Installer {
 	 */
 	public static function table() {
 		global $wpdb;
-		return $wpdb->prefix . 'iwielc_links';
+		return $wpdb->prefix . 'cokama_lc_links';
 	}
 
 	/**
@@ -152,15 +152,15 @@ final class Installer {
 			return;
 		}
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- plugin table; keep the lowest id.
-		$wpdb->query( "DELETE t1 FROM {$wpdb->prefix}iwielc_links t1 INNER JOIN {$wpdb->prefix}iwielc_links t2 ON t1.post_id = t2.post_id AND t1.url_hash = t2.url_hash AND t1.id > t2.id" );
-		$indexes = $wpdb->get_results( "SHOW INDEX FROM {$wpdb->prefix}iwielc_links WHERE Key_name = 'post_url'", ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$wpdb->query( "DELETE t1 FROM {$wpdb->prefix}cokama_lc_links t1 INNER JOIN {$wpdb->prefix}cokama_lc_links t2 ON t1.post_id = t2.post_id AND t1.url_hash = t2.url_hash AND t1.id > t2.id" );
+		$indexes = $wpdb->get_results( "SHOW INDEX FROM {$wpdb->prefix}cokama_lc_links WHERE Key_name = 'post_url'", ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		if ( ! is_array( $indexes ) || empty( $indexes ) ) {
 			return;
 		}
 		$non_unique = isset( $indexes[0]['Non_unique'] ) ? (int) $indexes[0]['Non_unique'] : 1;
 		if ( 1 === $non_unique ) {
 			// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- replace KEY with UNIQUE KEY via dbDelta.
-			$wpdb->query( "ALTER TABLE {$wpdb->prefix}iwielc_links DROP INDEX post_url" );
+			$wpdb->query( "ALTER TABLE {$wpdb->prefix}cokama_lc_links DROP INDEX post_url" );
 		}
 	}
 
@@ -171,10 +171,10 @@ final class Installer {
 	 */
 	private static function uninstall_site() {
 		global $wpdb;
-		wp_clear_scheduled_hook( 'iwielc_weekly_scan' );
-		wp_clear_scheduled_hook( 'iwielc_cron_batch' );
+		wp_clear_scheduled_hook( 'cokama_lc_weekly_scan' );
+		wp_clear_scheduled_hook( 'cokama_lc_cron_batch' );
 		delete_option( self::CACHE_OPTION );
-		$prefix  = 'iwielc_';
+		$prefix  = 'cokama_lc_';
 		$options = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
 				"SELECT option_name FROM {$wpdb->options} WHERE option_name LIKE %s",
@@ -205,7 +205,7 @@ final class Installer {
 			}
 		}
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.DirectDatabaseQuery.SchemaChange,WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- uninstall drops only this plugin's table.
-		$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}iwielc_links" );
+		$wpdb->query( "DROP TABLE IF EXISTS {$wpdb->prefix}cokama_lc_links" );
 	}
 
 	/**
@@ -215,7 +215,7 @@ final class Installer {
 	 */
 	private static function delete_network_options() {
 		global $wpdb;
-		$prefix       = 'iwielc_';
+		$prefix       = 'cokama_lc_';
 		$site_options = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
 				"SELECT meta_key FROM {$wpdb->sitemeta} WHERE meta_key LIKE %s",

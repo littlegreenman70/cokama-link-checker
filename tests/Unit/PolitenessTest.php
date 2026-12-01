@@ -2,16 +2,16 @@
 /**
  * Per-host limiting (LC4).
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Tests\Unit;
+namespace Cokama\LinkChecker\Tests\Unit;
 
-use IWorksIE\LinkChecker\Support\Politeness;
+use Cokama\LinkChecker\Support\Politeness;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\LinkChecker\Support\Politeness
+ * @covers \Cokama\LinkChecker\Support\Politeness
  */
 final class PolitenessTest extends TestCase {
 

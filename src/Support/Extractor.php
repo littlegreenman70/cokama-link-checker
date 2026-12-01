@@ -2,10 +2,10 @@
 /**
  * Pull hrefs out of HTML (blocks and classic). Fragments are stripped by Host::resolve.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Support;
+namespace Cokama\LinkChecker\Support;
 
 /**
  * Link extraction. Skips mailto, tel, javascript and fragment-only hrefs.

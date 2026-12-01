@@ -1,12 +1,12 @@
 <?php
 /**
- * Uninstall cleanup for iWorks.ie Gentle Link Checker.
+ * Uninstall cleanup for Cokama Cokama Link Checker.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
 defined( 'WP_UNINSTALL_PLUGIN' ) || exit;
 
 require_once __DIR__ . '/src/Support/Installer.php';
 
-\IWorksIE\LinkChecker\Support\Installer::uninstall();
+\Cokama\LinkChecker\Support\Installer::uninstall();

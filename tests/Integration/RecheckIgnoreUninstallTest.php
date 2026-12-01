@@ -2,15 +2,15 @@
 /**
  * Recheck, Ignore, weekly skip and uninstall.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Tests\Integration;
+namespace Cokama\LinkChecker\Tests\Integration;
 
-use IWorksIE\LinkChecker\Support\Installer;
-use IWorksIE\LinkChecker\Support\Scheduler;
-use IWorksIE\LinkChecker\Support\Status;
-use IWorksIE\LinkChecker\Support\Store;
+use Cokama\LinkChecker\Support\Installer;
+use Cokama\LinkChecker\Support\Scheduler;
+use Cokama\LinkChecker\Support\Status;
+use Cokama\LinkChecker\Support\Store;
 use WP_UnitTestCase;
 
 /**
@@ -74,7 +74,7 @@ final class RecheckIgnoreUninstallTest extends WP_UnitTestCase {
 		$this->assertNotEmpty( $rows );
 		$id = (int) $rows[0]['id'];
 
-		$result = \IWorksIE\LinkChecker\Support\Checker::check( 'https://example.org/missing' );
+		$result = \Cokama\LinkChecker\Support\Checker::check( 'https://example.org/missing' );
 		Store::apply_result( $id, $result );
 		$row = Store::get( $id );
 		$this->assertSame( Status::GROUP_BROKEN, $row['status_group'] );
@@ -95,7 +95,7 @@ final class RecheckIgnoreUninstallTest extends WP_UnitTestCase {
 	 */
 	public function test_weekly_scan_skips_when_a_scan_is_in_progress() {
 		update_option(
-			'iwielc_settings',
+			'cokama_lc_settings',
 			array(
 				'post_types'    => array( 'post' ),
 				'post_statuses' => array( 'publish' ),
@@ -108,28 +108,28 @@ final class RecheckIgnoreUninstallTest extends WP_UnitTestCase {
 		$first = (string) Store::state()['scan_id'];
 		Scheduler::start_weekly();
 		$this->assertSame( $first, (string) Store::state()['scan_id'] );
-		$this->assertNotFalse( get_option( 'iwielc_last_weekly_skip', false ) );
+		$this->assertNotFalse( get_option( 'cokama_lc_last_weekly_skip', false ) );
 	}
 
 	/**
 	 * @return void
 	 */
 	public function test_uninstall_drops_table_and_options() {
-		update_option( 'iwielc_settings', array( 'schedule' => false ) );
-		update_option( 'iwielc_scan_state', array( 'phase' => 'done' ) );
+		update_option( 'cokama_lc_settings', array( 'schedule' => false ) );
+		update_option( 'cokama_lc_scan_state', array( 'phase' => 'done' ) );
 		Installer::install();
 
 		if ( ! defined( 'WP_UNINSTALL_PLUGIN' ) ) {
-			define( 'WP_UNINSTALL_PLUGIN', 'iworksie-link-checker/iworksie-link-checker.php' );
+			define( 'WP_UNINSTALL_PLUGIN', 'cokama-link-checker/cokama-link-checker.php' );
 		}
 		global $wpdb;
 		include dirname( __DIR__, 2 ) . '/uninstall.php';
 		$last = (string) $wpdb->last_query;
 
-		$this->assertFalse( get_option( 'iwielc_settings', false ) );
-		$this->assertFalse( get_option( 'iwielc_scan_state', false ) );
-		$this->assertFalse( get_option( 'iwielc_db_version', false ) );
-		$this->assertStringContainsString( 'iwielc_links', $last );
+		$this->assertFalse( get_option( 'cokama_lc_settings', false ) );
+		$this->assertFalse( get_option( 'cokama_lc_scan_state', false ) );
+		$this->assertFalse( get_option( 'cokama_lc_db_version', false ) );
+		$this->assertStringContainsString( 'cokama_lc_links', $last );
 		$this->assertMatchesRegularExpression( '/DROP (TEMPORARY )?TABLE/i', $last );
 	}
 }

@@ -2,10 +2,10 @@
 /**
  * Same-site host matching, URL resolution and hashing.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Support;
+namespace Cokama\LinkChecker\Support;
 
 /**
  * URL / host helpers that do not call WordPress.

@@ -1,8 +1,8 @@
 <?xml version="1.0"?>
-<ruleset name="iWorks.ie Gentle Link Checker">
-	<description>WordPress Coding Standards for iworksie-link-checker.</description>
+<ruleset name="Cokama Cokama Link Checker">
+	<description>WordPress Coding Standards for cokama-link-checker.</description>
 
-	<file>iworksie-link-checker.php</file>
+	<file>cokama-link-checker.php</file>
 	<file>uninstall.php</file>
 	<file>src</file>
 
@@ -25,14 +25,22 @@
 	<rule ref="WordPress.NamingConventions.PrefixAllGlobals">
 		<properties>
 			<property name="prefixes" type="array">
-				<element value="IWorksIE"/>
-				<element value="iwielc"/>
-				<element value="IWIELC"/>
-				<element value="iworks_tools"/>
+				<element value="Cokama"/>
+				<element value="cokama_lc"/>
+				<element value="COKAMA_LC"/>
+				<element value="cokama_tools"/>
 			</property>
 		</properties>
 	</rule>
 
+
+	<rule ref="WordPress.WP.I18n">
+		<properties>
+			<property name="text_domain" type="array">
+				<element value="cokama-link-checker"/>
+			</property>
+		</properties>
+	</rule>
 	<rule ref="PHPCompatibilityWP"/>
 	<config name="testVersion" value="7.4-"/>
 	<config name="minimum_supported_wp_version" value="6.5"/>

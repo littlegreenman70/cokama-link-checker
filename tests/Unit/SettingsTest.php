@@ -2,18 +2,18 @@
 /**
  * Settings defaults and sanitising.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Tests\Unit;
+namespace Cokama\LinkChecker\Tests\Unit;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;
-use IWorksIE\LinkChecker\Support\Settings;
+use Cokama\LinkChecker\Support\Settings;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\LinkChecker\Support\Settings
+ * @covers \Cokama\LinkChecker\Support\Settings
  */
 final class SettingsTest extends TestCase {
 

@@ -2,16 +2,16 @@
 /**
  * Status grouping for HTTP codes and transport errors.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Tests\Unit;
+namespace Cokama\LinkChecker\Tests\Unit;
 
-use IWorksIE\LinkChecker\Support\Status;
+use Cokama\LinkChecker\Support\Status;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\LinkChecker\Support\Status
+ * @covers \Cokama\LinkChecker\Support\Status
  */
 final class StatusTest extends TestCase {
 

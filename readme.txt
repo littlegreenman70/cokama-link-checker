@@ -1,10 +1,10 @@
-=== iWorks.ie Gentle Link Checker ===
+=== Cokama Link Checker ===
 Contributors: littlegreenman
 Tags: broken links, link checker, seo, 404, crawl
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.19
+Stable tag: 1.2.20
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Checks links on your pages in small batches and lists broken, redirected and blo
 
 == Description ==
 
-iWorks.ie Gentle Link Checker looks through your posts and pages for links, then checks them a few at a time so shared hosting stays happy.
+Cokama Cokama Link Checker looks through your posts and pages for links, then checks them a few at a time so shared hosting stays happy.
 
 **Nothing locked, no Pro version.** The full checker is in this plugin.
 
@@ -29,13 +29,13 @@ It never edits your posts. It does not rewrite URLs in content. You get a list w
 * Checks relative and same-site http(s) links, including the www twin of your home host
 * Optional weekly background scan that re-checks every stored link (off by default)
 
-More free plugins and help from iWorks: https://iworks.ie/wp-tools/
+More free plugins and help from iWorks Ireland: https://iworks.ie/wp-tools/
 
 == Installation ==
 
-1. Upload the `iworksie-link-checker` folder to `/wp-content/plugins/`, or install the zip from Plugins → Add New.
+1. Upload the `cokama-link-checker` folder to `/wp-content/plugins/`, or install the zip from Plugins → Add New.
 2. Activate the plugin.
-3. Open **iWorks Tools → Link Checker** and click **Start scan**.
+3. Open **Cokama Tools → Link Checker** and click **Start scan**.
 
 == Frequently Asked Questions ==
 
@@ -60,12 +60,15 @@ Yes. There is no paid upgrade inside this plugin.
 
 == External services ==
 
-This plugin contacts each URL linked from your content to check it. It sends a HEAD request (and a GET of at most 32 KB if HEAD returns any 4xx or is not useful) with the User-Agent `iWorks.ie Link Checker/1.2.19 (+https://iworks.ie/wp-tools/link-checker/)`. That happens only when you run a scan, when a weekly scan you switched on is running, or when you click Recheck. Nothing is sent to iWorks.
+This plugin contacts each URL linked from your content to check it. It sends a HEAD request (and a GET of at most 32 KB if HEAD returns any 4xx or is not useful) with the User-Agent `Cokama Link Checker/1.2.19 (+https://iworks.ie/wp-tools/link-checker/)`. That happens only when you run a scan, when a weekly scan you switched on is running, or when you click Recheck. Nothing is sent to iWorks.
 
 == Changelog ==
 
+= 1.2.20 =
+* Renamed to Cokama Link Checker. Improved file path handling and output escaping.
+
 = 1.2.19 =
-* Version aligned with the rest of the iWorks.ie suite. No functional changes.
+* Version aligned with the rest of the Cokama suite. No functional changes.
 
 = 1.0.1 =
 * Each scan re-checks every stored link, so the weekly scan is useful after the first run.
@@ -79,8 +82,11 @@ This plugin contacts each URL linked from your content to check it. It sends a H
 
 == Upgrade Notice ==
 
+= 1.2.20 =
+Renamed to Cokama Link Checker. Improved file path handling and output escaping.
+
 = 1.2.19 =
-Version aligned with the rest of the iWorks.ie suite. No functional changes.
+Version aligned with the rest of the Cokama suite. No functional changes.
 
 = 1.0.1 =
 Re-checks existing links on every scan, grades redirects by their final status, and upgrades the results table.

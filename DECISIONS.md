@@ -2,6 +2,7 @@
 
 | Date (Europe/Dublin) | Decision | Reason |
 |----------------------|----------|--------|
+| 2026-12-01 | Rename to Cokama Link Checker 1.2.20 (`cokama-link-checker`). | wordpress.org pending review: iWorks.ie overlaps another publisher. |
 | 2026-11-29 | Prefix `iwielc` / `IWIELC`, namespace `IWorksIE\LinkChecker` | Prompt 12. |
 | 2026-11-29 | No automatic editing of post content in 1.0.0 | Prompt: list Recheck/Ignore only; rewriting HTML is a later, riskier feature. |
 | 2026-11-29 | Capability is `manage_options` even on multisite | Prompt: every screen and AJAX handler checks `manage_options`; the plugin works per site. |

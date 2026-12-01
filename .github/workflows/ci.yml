@@ -58,7 +58,7 @@ jobs:
         image: mysql:8.0
         env:
           MYSQL_ALLOW_EMPTY_PASSWORD: yes
-          MYSQL_DATABASE: iworks_tests_lc
+          MYSQL_DATABASE: cokama_tests_lc
         ports:
           - 3306:3306
         options: >-
@@ -96,12 +96,12 @@ jobs:
           composer update --no-interaction --prefer-dist
 
       - name: Install WP test suite
-        run: bash bin/install-wp-tests.sh iworks_tests_lc root '' 127.0.0.1 latest
+        run: bash bin/install-wp-tests.sh cokama_tests_lc root '' 127.0.0.1 latest
 
       - name: Integration tests
         env:
           WP_TESTS_DIR: ${{ github.workspace }}/tests/wordpress/wordpress-tests-lib
-          IWIELC_TESTSUITE: integration
+          COKAMA_LC_TESTSUITE: integration
         run: composer test:integration
 
   plugin-check:
@@ -136,14 +136,14 @@ jobs:
       - name: Upload built plugin
         uses: actions/upload-artifact@v4
         with:
-          name: iworksie-link-checker-build
-          path: build/iworksie-link-checker
+          name: cokama-link-checker-build
+          path: build/cokama-link-checker
           retention-days: 2
 
       - name: Plugin Check
         uses: wordpress/plugin-check-action@v1
         with:
-          build-dir: './build/iworksie-link-checker'
+          build-dir: './build/cokama-link-checker'
           exclude-directories: 'vendor,vendor-prefixed/composer'
 
   php74-syntax:
@@ -160,8 +160,8 @@ jobs:
       - name: Download built plugin
         uses: actions/download-artifact@v4
         with:
-          name: iworksie-link-checker-build
-          path: build/iworksie-link-checker
+          name: cokama-link-checker-build
+          path: build/cokama-link-checker
 
       - name: Lint every shipped PHP file
         run: |
@@ -172,7 +172,7 @@ jobs:
               echo "FAIL: $file"
               fail=1
             fi
-          done < <(find build/iworksie-link-checker -type f -name '*.php' -print0)
+          done < <(find build/cokama-link-checker -type f -name '*.php' -print0)
           if [ "$fail" -ne 0 ]; then
             echo "PHP 7.4 syntax errors found."
             exit 1
@@ -199,8 +199,8 @@ jobs:
       - name: Download built plugin
         uses: actions/download-artifact@v4
         with:
-          name: iworksie-link-checker-build
-          path: build/iworksie-link-checker
+          name: cokama-link-checker-build
+          path: build/cokama-link-checker
 
       - name: Fetch WP-CLI and WordPress
         run: |
@@ -214,4 +214,4 @@ jobs:
         run: |
           core=""
           if [ "${{ matrix.wp }}" != "image" ]; then core=/tmp/wp; fi
-          bash bin/smoke-test.sh "wordpress:php${{ matrix.php }}-apache" build/iworksie-link-checker "$core"
+          bash bin/smoke-test.sh "wordpress:php${{ matrix.php }}-apache" build/cokama-link-checker "$core"

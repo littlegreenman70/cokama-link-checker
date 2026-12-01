@@ -2,15 +2,15 @@
 /**
  * Scan, recheck and ignore AJAX handlers.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Admin;
+namespace Cokama\LinkChecker\Admin;
 
-use IWorksIE\LinkChecker\Support\Checker;
-use IWorksIE\LinkChecker\Support\Scanner;
-use IWorksIE\LinkChecker\Support\Store;
-use IWorksIE\LinkChecker\Vendor\IWorksIE\Core\Core;
+use Cokama\LinkChecker\Support\Checker;
+use Cokama\LinkChecker\Support\Scanner;
+use Cokama\LinkChecker\Support\Store;
+use Cokama\LinkChecker\Vendor\Cokama\Core\Core;
 
 /**
  * AJAX handlers. Every one checks manage_options and a nonce.
@@ -39,12 +39,12 @@ final class Ajax {
 	 * @return void
 	 */
 	public function hooks() {
-		add_action( 'wp_ajax_iwielc_scan_start', array( $this, 'scan_start' ) );
-		add_action( 'wp_ajax_iwielc_scan_tick', array( $this, 'scan_tick' ) );
-		add_action( 'wp_ajax_iwielc_scan_pause', array( $this, 'scan_pause' ) );
-		add_action( 'wp_ajax_iwielc_scan_resume', array( $this, 'scan_resume' ) );
-		add_action( 'wp_ajax_iwielc_recheck', array( $this, 'recheck' ) );
-		add_action( 'wp_ajax_iwielc_ignore', array( $this, 'ignore' ) );
+		add_action( 'wp_ajax_cokama_lc_scan_start', array( $this, 'scan_start' ) );
+		add_action( 'wp_ajax_cokama_lc_scan_tick', array( $this, 'scan_tick' ) );
+		add_action( 'wp_ajax_cokama_lc_scan_pause', array( $this, 'scan_pause' ) );
+		add_action( 'wp_ajax_cokama_lc_scan_resume', array( $this, 'scan_resume' ) );
+		add_action( 'wp_ajax_cokama_lc_recheck', array( $this, 'recheck' ) );
+		add_action( 'wp_ajax_cokama_lc_ignore', array( $this, 'ignore' ) );
 	}
 
 	/**
@@ -107,7 +107,7 @@ final class Ajax {
 		if ( null === $row ) {
 			wp_send_json_error(
 				array(
-					'message' => __( 'That link is no longer in the list. Run a scan again.', 'iworksie-link-checker' ),
+					'message' => __( 'That link is no longer in the list. Run a scan again.', 'cokama-link-checker' ),
 				),
 				404
 			);
@@ -138,12 +138,12 @@ final class Ajax {
 	 * @return void
 	 */
 	private function guard() {
-		check_ajax_referer( 'iwielc_scan', 'nonce' );
+		check_ajax_referer( 'cokama_lc_scan', 'nonce' );
 		$cap = (string) $this->core->config( 'capability' );
 		if ( ! current_user_can( $cap ? $cap : 'manage_options' ) ) {
 			wp_send_json_error(
 				array(
-					'message' => __( 'You do not have permission to run the link checker.', 'iworksie-link-checker' ),
+					'message' => __( 'You do not have permission to run the link checker.', 'cokama-link-checker' ),
 				),
 				403
 			);

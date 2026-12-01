@@ -2,19 +2,19 @@
 /**
  * Optional weekly scan, one batch of five every five minutes.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Support;
+namespace Cokama\LinkChecker\Support;
 
 /**
  * WP-Cron hooks for the weekly background scan.
  */
 final class Scheduler {
 
-	const WEEKLY_HOOK = 'iwielc_weekly_scan';
-	const BATCH_HOOK  = 'iwielc_cron_batch';
-	const SCHEDULE    = 'iwielc_five_minutes';
+	const WEEKLY_HOOK = 'cokama_lc_weekly_scan';
+	const BATCH_HOOK  = 'cokama_lc_cron_batch';
+	const SCHEDULE    = 'cokama_lc_five_minutes';
 
 	/**
 	 * Register cron schedule and hooks.
@@ -40,7 +40,7 @@ final class Scheduler {
 		}
 		$schedules[ self::SCHEDULE ] = array(
 			'interval' => 5 * MINUTE_IN_SECONDS, // phpcs:ignore WordPress.WP.CronInterval.CronSchedulesInterval -- one batch of five every five minutes.
-			'display'  => __( 'Every five minutes (iWorks.ie Link Checker)', 'iworksie-link-checker' ),
+			'display'  => __( 'Every five minutes (Cokama Link Checker)', 'cokama-link-checker' ),
 		);
 		return $schedules;
 	}
@@ -81,8 +81,8 @@ final class Scheduler {
 			$why = ! empty( $state['paused'] )
 				? 'weekly scan skipped because a scan is paused'
 				: 'weekly scan skipped because a scan is already in progress';
-			update_option( 'iwielc_last_weekly_skip', $why, false );
-			error_log( 'iWorks.ie Link Checker: ' . $why . '.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- requested skip reason for operators.
+			update_option( 'cokama_lc_last_weekly_skip', $why, false );
+			error_log( 'Cokama Link Checker: ' . $why . '.' ); // phpcs:ignore WordPress.PHP.DevelopmentFunctions.error_log_error_log -- requested skip reason for operators.
 			return;
 		}
 		Store::start_scan();
@@ -120,11 +120,11 @@ final class Scheduler {
 	public static function next_run_label() {
 		$next = wp_next_scheduled( self::WEEKLY_HOOK );
 		if ( false === $next ) {
-			return __( 'Not scheduled.', 'iworksie-link-checker' );
+			return __( 'Not scheduled.', 'cokama-link-checker' );
 		}
 		return sprintf(
 			/* translators: %s: local datetime */
-			__( 'Next weekly scan: %s', 'iworksie-link-checker' ),
+			__( 'Next weekly scan: %s', 'cokama-link-checker' ),
 			wp_date( get_option( 'date_format' ) . ' ' . get_option( 'time_format' ), $next )
 		);
 	}

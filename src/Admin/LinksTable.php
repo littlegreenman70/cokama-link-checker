@@ -2,13 +2,13 @@
 /**
  * Results table of checked links.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Admin;
+namespace Cokama\LinkChecker\Admin;
 
-use IWorksIE\LinkChecker\Support\Status;
-use IWorksIE\LinkChecker\Support\Store;
+use Cokama\LinkChecker\Support\Status;
+use Cokama\LinkChecker\Support\Store;
 
 /**
  * WP_List_Table of checked links.
@@ -21,8 +21,8 @@ final class LinksTable extends \WP_List_Table {
 	public function __construct() {
 		parent::__construct(
 			array(
-				'singular' => 'iwielc_link',
-				'plural'   => 'iwielc_links',
+				'singular' => 'cokama_lc_link',
+				'plural'   => 'cokama_lc_links',
 				'ajax'     => false,
 			)
 		);
@@ -35,11 +35,11 @@ final class LinksTable extends \WP_List_Table {
 	 */
 	public function get_columns() {
 		return array(
-			'url'          => __( 'URL', 'iworksie-link-checker' ),
-			'status'       => __( 'Status', 'iworksie-link-checker' ),
-			'anchor'       => __( 'Anchor', 'iworksie-link-checker' ),
-			'post'         => __( 'In', 'iworksie-link-checker' ),
-			'last_checked' => __( 'Last checked', 'iworksie-link-checker' ),
+			'url'          => __( 'URL', 'cokama-link-checker' ),
+			'status'       => __( 'Status', 'cokama-link-checker' ),
+			'anchor'       => __( 'Anchor', 'cokama-link-checker' ),
+			'post'         => __( 'In', 'cokama-link-checker' ),
+			'last_checked' => __( 'Last checked', 'cokama-link-checker' ),
 		);
 	}
 
@@ -62,7 +62,7 @@ final class LinksTable extends \WP_List_Table {
 		$current = isset( $_GET['status_group'] ) ? sanitize_key( wp_unslash( (string) $_GET['status_group'] ) ) : 'all'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
 		$views   = array();
 		$labels  = array(
-			'all'                    => __( 'All', 'iworksie-link-checker' ),
+			'all'                    => __( 'All', 'cokama-link-checker' ),
 			Status::GROUP_BROKEN     => Status::label( Status::GROUP_BROKEN ),
 			Status::GROUP_SERVER     => Status::label( Status::GROUP_SERVER ),
 			Status::GROUP_UNVERIFIED => Status::label( Status::GROUP_UNVERIFIED ),
@@ -125,12 +125,12 @@ final class LinksTable extends \WP_List_Table {
 		$id      = isset( $item['id'] ) ? (int) $item['id'] : 0;
 		$ignored = ! empty( $item['ignored'] );
 		$actions = array(
-			'recheck' => '<button type="button" class="button-link" data-iwielc-recheck="' . esc_attr( (string) $id ) . '">' . esc_html__( 'Recheck', 'iworksie-link-checker' ) . '</button>',
+			'recheck' => '<button type="button" class="button-link" data-cokama-lc-recheck="' . esc_attr( (string) $id ) . '">' . esc_html__( 'Recheck', 'cokama-link-checker' ) . '</button>',
 		);
 		if ( $ignored ) {
-			$actions['unignore'] = '<button type="button" class="button-link" data-iwielc-unignore="' . esc_attr( (string) $id ) . '">' . esc_html__( 'Stop ignoring', 'iworksie-link-checker' ) . '</button>';
+			$actions['unignore'] = '<button type="button" class="button-link" data-cokama-lc-unignore="' . esc_attr( (string) $id ) . '">' . esc_html__( 'Stop ignoring', 'cokama-link-checker' ) . '</button>';
 		} else {
-			$actions['ignore'] = '<button type="button" class="button-link" data-iwielc-ignore="' . esc_attr( (string) $id ) . '">' . esc_html__( 'Ignore', 'iworksie-link-checker' ) . '</button>';
+			$actions['ignore'] = '<button type="button" class="button-link" data-cokama-lc-ignore="' . esc_attr( (string) $id ) . '">' . esc_html__( 'Ignore', 'cokama-link-checker' ) . '</button>';
 		}
 		return '<a href="' . esc_url( $url ) . '">' . esc_html( $url ) . '</a>' . $this->row_actions( $actions, false );
 	}
@@ -175,7 +175,7 @@ final class LinksTable extends \WP_List_Table {
 		$post_id = isset( $item['post_id'] ) ? (int) $item['post_id'] : 0;
 		$type    = isset( $item['object_type'] ) ? (string) $item['object_type'] : 'post';
 		if ( 'menu' === $type ) {
-			return esc_html__( 'Menu item', 'iworksie-link-checker' );
+			return esc_html__( 'Menu item', 'cokama-link-checker' );
 		}
 		$post = get_post( $post_id );
 		if ( ! $post instanceof \WP_Post ) {
@@ -187,10 +187,10 @@ final class LinksTable extends \WP_List_Table {
 		$out   = esc_html( $title );
 		$links = array();
 		if ( is_string( $edit ) && '' !== $edit ) {
-			$links[] = '<a href="' . esc_url( $edit ) . '">' . esc_html__( 'Edit', 'iworksie-link-checker' ) . '</a>';
+			$links[] = '<a href="' . esc_url( $edit ) . '">' . esc_html__( 'Edit', 'cokama-link-checker' ) . '</a>';
 		}
 		if ( is_string( $view ) && '' !== $view ) {
-			$links[] = '<a href="' . esc_url( $view ) . '">' . esc_html__( 'View', 'iworksie-link-checker' ) . '</a>';
+			$links[] = '<a href="' . esc_url( $view ) . '">' . esc_html__( 'View', 'cokama-link-checker' ) . '</a>';
 		}
 		if ( $links ) {
 			$out .= '<div class="row-actions">' . implode( ' | ', $links ) . '</div>';

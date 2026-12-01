@@ -2,44 +2,44 @@
 /**
  * PHPUnit bootstrap.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-$iwielc_root = dirname( __DIR__ );
+$cokama_lc_root = dirname( __DIR__ );
 
-require_once $iwielc_root . '/vendor/autoload.php';
+require_once $cokama_lc_root . '/vendor/autoload.php';
 
-$iwielc_prefixed = $iwielc_root . '/vendor-prefixed/autoload.php';
-if ( is_readable( $iwielc_prefixed ) ) {
-	require_once $iwielc_prefixed;
+$cokama_lc_prefixed = $cokama_lc_root . '/vendor-prefixed/autoload.php';
+if ( is_readable( $cokama_lc_prefixed ) ) {
+	require_once $cokama_lc_prefixed;
 }
 
-$iwielc_suite = getenv( 'IWIELC_TESTSUITE' );
-if ( ! $iwielc_suite ) {
-	$iwielc_suite = 'unit';
+$cokama_lc_suite = getenv( 'COKAMA_LC_TESTSUITE' );
+if ( ! $cokama_lc_suite ) {
+	$cokama_lc_suite = 'unit';
 }
 
-if ( 'integration' === $iwielc_suite ) {
-	$iwielc_wp_tests = getenv( 'WP_TESTS_DIR' );
-	if ( ! $iwielc_wp_tests ) {
-		$iwielc_wp_tests = $iwielc_root . '/tests/wordpress/wordpress-tests-lib';
+if ( 'integration' === $cokama_lc_suite ) {
+	$cokama_lc_wp_tests = getenv( 'WP_TESTS_DIR' );
+	if ( ! $cokama_lc_wp_tests ) {
+		$cokama_lc_wp_tests = $cokama_lc_root . '/tests/wordpress/wordpress-tests-lib';
 	}
-	if ( ! is_readable( $iwielc_wp_tests . '/includes/functions.php' ) ) {
-		fwrite( STDERR, "WP test suite not found at {$iwielc_wp_tests}. Run bin/install-wp-tests.sh first.\n" );
+	if ( ! is_readable( $cokama_lc_wp_tests . '/includes/functions.php' ) ) {
+		fwrite( STDERR, "WP test suite not found at {$cokama_lc_wp_tests}. Run bin/install-wp-tests.sh first.\n" );
 		exit( 1 );
 	}
-	require_once $iwielc_wp_tests . '/includes/functions.php';
+	require_once $cokama_lc_wp_tests . '/includes/functions.php';
 
 	tests_add_filter(
 		'muplugins_loaded',
-		static function () use ( $iwielc_root ) {
-			$plugin = $iwielc_root . '/iworksie-link-checker.php';
+		static function () use ( $cokama_lc_root ) {
+			$plugin = $cokama_lc_root . '/cokama-link-checker.php';
 			if ( is_readable( $plugin ) ) {
 				require $plugin;
 				add_action(
 					'init',
 					static function () {
-						\IWorksIE\LinkChecker\Plugin::instance()->boot();
+						\Cokama\LinkChecker\Plugin::instance()->boot();
 					},
 					5
 				);
@@ -47,5 +47,5 @@ if ( 'integration' === $iwielc_suite ) {
 		}
 	);
 
-	require_once $iwielc_wp_tests . '/includes/bootstrap.php';
+	require_once $cokama_lc_wp_tests . '/includes/bootstrap.php';
 }

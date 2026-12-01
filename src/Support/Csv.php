@@ -2,10 +2,10 @@
 /**
  * CSV export of the current filtered view.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Support;
+namespace Cokama\LinkChecker\Support;
 
 /**
  * Streams a CSV of the filtered results.
@@ -21,7 +21,7 @@ final class Csv {
 	 * @return void
 	 */
 	public static function stream( array $args ) {
-		$filename = 'iworksie-link-checker-' . gmdate( 'Y-m-d' ) . '.csv';
+		$filename = 'cokama-link-checker-' . gmdate( 'Y-m-d' ) . '.csv';
 		nocache_headers();
 		header( 'Content-Type: text/csv; charset=utf-8' );
 		header( 'Content-Disposition: attachment; filename="' . $filename . '"' );

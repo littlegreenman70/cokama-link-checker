@@ -2,16 +2,16 @@
 /**
  * www-twin and relative resolution.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Tests\Unit;
+namespace Cokama\LinkChecker\Tests\Unit;
 
-use IWorksIE\LinkChecker\Support\Host;
+use Cokama\LinkChecker\Support\Host;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\LinkChecker\Support\Host
+ * @covers \Cokama\LinkChecker\Support\Host
  */
 final class HostTest extends TestCase {
 

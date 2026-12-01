@@ -2,10 +2,10 @@
 /**
  * Safe HEAD/GET client that grades redirects by their final status.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Support;
+namespace Cokama\LinkChecker\Support;
 
 /**
  * Checks one URL through WordPress's safe HTTP API.
@@ -15,7 +15,7 @@ final class Checker {
 	const TIMEOUT    = 8;
 	const REDIRECTS  = 3;
 	const GET_BYTES  = 32768;
-	const USER_AGENT = 'iWorks.ie Link Checker/1.2.19 (+https://iworks.ie/wp-tools/link-checker/)';
+	const USER_AGENT = 'Cokama Link Checker/1.2.19 (+https://iworks.ie/wp-tools/link-checker/)';
 
 	/**
 	 * Check one absolute URL and return group, code chain and final URL.

@@ -2,10 +2,10 @@
 /**
  * Per-host request limits for a check batch.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Support;
+namespace Cokama\LinkChecker\Support;
 
 /**
  * Picks at most $batch_size URLs, with at most $per_host from the same host.

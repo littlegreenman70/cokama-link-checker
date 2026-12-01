@@ -2,22 +2,22 @@
 /**
  * Redirect grading and HEAD-to-GET fallback.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Tests\Unit;
+namespace Cokama\LinkChecker\Tests\Unit;
 
 use Brain\Monkey;
 use Brain\Monkey\Functions;
-use IWorksIE\LinkChecker\Support\Checker;
-use IWorksIE\LinkChecker\Support\Status;
+use Cokama\LinkChecker\Support\Checker;
+use Cokama\LinkChecker\Support\Status;
 use PHPUnit\Framework\TestCase;
 use WP_Error;
 
 require_once dirname( __DIR__ ) . '/stubs/class-wp-error.php';
 
 /**
- * @covers \IWorksIE\LinkChecker\Support\Checker
+ * @covers \Cokama\LinkChecker\Support\Checker
  */
 final class CheckerTest extends TestCase {
 

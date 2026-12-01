@@ -2,16 +2,16 @@
 /**
  * HTML extraction (blocks and classic).
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Tests\Unit;
+namespace Cokama\LinkChecker\Tests\Unit;
 
-use IWorksIE\LinkChecker\Support\Extractor;
+use Cokama\LinkChecker\Support\Extractor;
 use PHPUnit\Framework\TestCase;
 
 /**
- * @covers \IWorksIE\LinkChecker\Support\Extractor
+ * @covers \Cokama\LinkChecker\Support\Extractor
  */
 final class ExtractorTest extends TestCase {
 

@@ -1,6 +1,6 @@
-# iWorks.ie Gentle Link Checker
+# Cokama Cokama Link Checker
 
-Free WordPress plugin that checks links on your site in small batches. Built on [`iworks-tools-core`](https://github.com/littlegreenman70/iworks-tools-core).
+Free WordPress plugin that checks links on your site in small batches. Built on [`cokama-tools-core`](https://github.com/littlegreenman70/cokama-tools-core).
 
 Nothing locked, no Pro version. Not submitted to wordpress.org from this repository (Health Check is already in review).
 
@@ -17,7 +17,7 @@ composer install
 composer lint
 composer analyse
 composer test:unit
-bin/install-wp-tests.sh iworks_tests_lc root '' 127.0.0.1 latest
+bin/install-wp-tests.sh cokama_tests_lc root '' 127.0.0.1 latest
 composer test:integration
 composer build
 ```

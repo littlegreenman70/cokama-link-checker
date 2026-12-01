@@ -2,17 +2,17 @@
 /**
  * Scan scope and weekly schedule settings.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Support;
+namespace Cokama\LinkChecker\Support;
 
 /**
- * Option `iwielc_settings`.
+ * Option `cokama_lc_settings`.
  */
 final class Settings {
 
-	const OPTION = 'iwielc_settings';
+	const OPTION = 'cokama_lc_settings';
 
 	/**
 	 * Default scan scope.

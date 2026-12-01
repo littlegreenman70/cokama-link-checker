@@ -2,15 +2,15 @@
 /**
  * Extraction batches, rescan history and full check-phase re-check.
  *
- * @package IWorksIE\LinkChecker
+ * @package Cokama\LinkChecker
  */
 
-namespace IWorksIE\LinkChecker\Tests\Integration;
+namespace Cokama\LinkChecker\Tests\Integration;
 
-use IWorksIE\LinkChecker\Support\Installer;
-use IWorksIE\LinkChecker\Support\Scanner;
-use IWorksIE\LinkChecker\Support\Status;
-use IWorksIE\LinkChecker\Support\Store;
+use Cokama\LinkChecker\Support\Installer;
+use Cokama\LinkChecker\Support\Scanner;
+use Cokama\LinkChecker\Support\Status;
+use Cokama\LinkChecker\Support\Store;
 use WP_UnitTestCase;
 
 /**
@@ -35,9 +35,9 @@ final class ExtractAndRescanTest extends WP_UnitTestCase {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
 		$wpdb->query( 'TRUNCATE TABLE ' . Store::table() );
 		delete_option( Store::SCAN_OPTION );
-		delete_option( 'iwielc_tick_lock' );
+		delete_option( 'cokama_lc_tick_lock' );
 		update_option(
-			'iwielc_settings',
+			'cokama_lc_settings',
 			array(
 				'post_types'    => array( 'post' ),
 				'post_statuses' => array( 'publish' ),
@@ -205,10 +205,10 @@ final class ExtractAndRescanTest extends WP_UnitTestCase {
 	 * @return void
 	 */
 	public function test_tick_returns_busy_when_lock_is_held() {
-		update_option( 'iwielc_tick_lock', time(), false );
+		update_option( 'cokama_lc_tick_lock', time(), false );
 		$payload = Scanner::tick();
 		$this->assertTrue( ! empty( $payload['busy'] ) );
-		delete_option( 'iwielc_tick_lock' );
+		delete_option( 'cokama_lc_tick_lock' );
 	}
 
 	/**

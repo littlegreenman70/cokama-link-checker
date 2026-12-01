@@ -12,7 +12,7 @@ BUILD="$(cd "${2:?built plugin dir}" && pwd)"
 CORE="${3:-}"
 WPCLI_PHAR="${WPCLI_PHAR:-$(dirname "$0")/wp-cli.phar}"
 
-NAME="iwielc-smoke-$$"
+NAME="cokama-lc-smoke-$$"
 NET="${NAME}-net"
 DB="${NAME}-db"
 WP="${NAME}-wp"
@@ -62,13 +62,13 @@ wp core install --url=http://localhost --title=Smoke --admin_user=smokeadmin --a
 WPV="$(wp core version)"
 echo "   WordPress $WPV, PHP $PHPV"
 
-docker cp "$BUILD" "$WP:/var/www/html/wp-content/plugins/iworksie-link-checker"
+docker cp "$BUILD" "$WP:/var/www/html/wp-content/plugins/cokama-link-checker"
 docker exec "$WP" chown -R www-data:www-data /var/www/html/wp-content/plugins
 
-if wp plugin activate iworksie-link-checker >/dev/null; then pass "activates"; else fail "activate"; fi
-if [ "$(wp plugin get iworksie-link-checker --field=version)" = "1.2.19" ]; then pass "version 1.2.19"; else fail "version"; fi
+if wp plugin activate cokama-link-checker >/dev/null; then pass "activates"; else fail "activate"; fi
+if [ "$(wp plugin get cokama-link-checker --field=version)" = "1.2.19" ]; then pass "version 1.2.19"; else fail "version"; fi
 
-TABLE="$(wp eval 'global $wpdb; echo (string) $wpdb->get_var( $wpdb->prepare( "SHOW TABLES LIKE %s", $wpdb->prefix . "iwielc_links" ) );')"
+TABLE="$(wp eval 'global $wpdb; echo (string) $wpdb->get_var( $wpdb->prepare( "SHOW TABLES LIKE %s", $wpdb->prefix . "cokama_lc_links" ) );')"
 if [ -n "$TABLE" ]; then pass "creates links table"; else fail "links table missing"; fi
 
 IP="$(docker inspect -f "{{(index .NetworkSettings.Networks \"$NET\").IPAddress}}" "$WP")"
@@ -78,25 +78,25 @@ C=(curl -sS --resolve "localhost:80:$IP" -b "$WORK/jar" -c "$WORK/jar")
 docker exec "$WP" rm -f /var/www/html/.maintenance
 wp option delete auto_updater.lock >/dev/null 2>&1 || true
 
-code="$("${C[@]}" -o "$WORK/page.html" -w '%{http_code}' 'http://localhost/wp-admin/admin.php?page=iworksie-link-checker')"
-if [ "$code" = "200" ] && grep -q "Gentle Link Checker" "$WORK/page.html" && grep -q "More free plugins from iWorks" "$WORK/page.html"; then
+code="$("${C[@]}" -o "$WORK/page.html" -w '%{http_code}' 'http://localhost/wp-admin/admin.php?page=cokama-link-checker')"
+if [ "$code" = "200" ] && grep -q "Cokama Link Checker" "$WORK/page.html" && grep -q "More free Cokama plugins by iWorks Ireland" "$WORK/page.html"; then
 	pass "renders admin screen"
 else
 	fail "admin screen (HTTP $code)"
 fi
 
 docker exec "$WP" sh -c 'cat /tmp/wp-debug.log 2>/dev/null || true' > "$WORK/debug.log"
-if grep -E 'iworksie-link-checker|iwielc' "$WORK/debug.log" > "$WORK/ours.log"; then
+if grep -E 'cokama-link-checker|cokama_lc' "$WORK/debug.log" > "$WORK/ours.log"; then
 	fail "PHP notices from this plugin:"
 	head -20 "$WORK/ours.log"
 else
 	pass "no PHP notices from this plugin"
 fi
 
-wp plugin deactivate iworksie-link-checker >/dev/null
-wp plugin uninstall iworksie-link-checker >/dev/null
-LEFT="$(wp option list --search='iwielc*' --format=count)"
-GONE="$(wp eval 'global $wpdb; echo (string) $wpdb->get_var( $wpdb->prepare( "SHOW TABLES LIKE %s", $wpdb->prefix . "iwielc_links" ) );')"
+wp plugin deactivate cokama-link-checker >/dev/null
+wp plugin uninstall cokama-link-checker >/dev/null
+LEFT="$(wp option list --search='cokama_lc*' --format=count)"
+GONE="$(wp eval 'global $wpdb; echo (string) $wpdb->get_var( $wpdb->prepare( "SHOW TABLES LIKE %s", $wpdb->prefix . "cokama_lc_links" ) );')"
 if [ "$LEFT" = "0" ] && [ -z "$GONE" ]; then pass "uninstall removes options and table"; else fail "uninstall leftover options=$LEFT table=$GONE"; fi
 
 echo "   Result: $FAILS failure(s)"

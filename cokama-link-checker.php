@@ -1,13 +1,13 @@
 <?php
 /**
  * Plugin Name:       Cokama Link Checker
- * Plugin URI:        https://iworks.ie/wp-tools/link-checker/
+ * Plugin URI:        https://cokama.com/tools/link-checker/
  * Description:       Checks links on your pages in small batches and lists broken, redirected and blocked ones. It never edits your content.
  * Version:           1.2.20
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks Ireland
- * Author URI:        https://iworks.ie/
+ * Author URI:        https://cokama.com/
  * License:           GPL-2.0-or-later
  * License URI:       https://www.gnu.org/licenses/gpl-2.0.html
  * Text Domain:       cokama-link-checker
@@ -68,7 +68,7 @@ if ( isset( $wp_version ) && version_compare( $wp_version, COKAMA_LC_MIN_WP, '<'
 $cokama_lc_prefixed = COKAMA_LC_PATH . 'vendor-prefixed/autoload.php';
 if ( ! is_readable( $cokama_lc_prefixed ) ) {
 	cokama_lc_requirements_notice(
-		__( 'Cokama Cokama Link Checker is missing its vendor-prefixed library. Run composer install, or install the release zip from iworks.ie.', 'cokama-link-checker' )
+		__( 'Cokama Cokama Link Checker is missing its vendor-prefixed library. Run composer install, or install the release zip from cokama.com.', 'cokama-link-checker' )
 	);
 	return;
 }

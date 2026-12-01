@@ -29,7 +29,7 @@ It never edits your posts. It does not rewrite URLs in content. You get a list w
 * Checks relative and same-site http(s) links, including the www twin of your home host
 * Optional weekly background scan that re-checks every stored link (off by default)
 
-More free plugins and help from iWorks Ireland: https://iworks.ie/wp-tools/
+More free plugins and help from iWorks Ireland: https://cokama.com/tools/
 
 == Installation ==
 
@@ -60,12 +60,13 @@ Yes. There is no paid upgrade inside this plugin.
 
 == External services ==
 
-This plugin contacts each URL linked from your content to check it. It sends a HEAD request (and a GET of at most 32 KB if HEAD returns any 4xx or is not useful) with the User-Agent `Cokama Link Checker/1.2.20 (+https://iworks.ie/wp-tools/link-checker/)`. That happens only when you run a scan, when a weekly scan you switched on is running, or when you click Recheck. Nothing is sent to iWorks.
+This plugin contacts each URL linked from your content to check it. It sends a HEAD request (and a GET of at most 32 KB if HEAD returns any 4xx or is not useful) with the User-Agent `Cokama Link Checker/1.2.20 (+https://cokama.com/tools/link-checker/)`. That happens only when you run a scan, when a weekly scan you switched on is running, or when you click Recheck. Nothing is sent to iWorks.
 
 == Changelog ==
 
 = 1.2.20 =
 * Renamed to Cokama Link Checker. Improved file path handling and output escaping.
+* Plugin links now point to cokama.com.
 
 = 1.2.19 =
 * Version aligned with the rest of the Cokama suite. No functional changes.
@@ -83,7 +84,7 @@ This plugin contacts each URL linked from your content to check it. It sends a H
 == Upgrade Notice ==
 
 = 1.2.20 =
-Renamed to Cokama Link Checker. Improved file path handling and output escaping.
+Renamed to Cokama Link Checker. Improved file path handling and output escaping. Plugin links now point to cokama.com.
 
 = 1.2.19 =
 Version aligned with the rest of the Cokama suite. No functional changes.

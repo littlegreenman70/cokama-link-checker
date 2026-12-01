@@ -80,7 +80,7 @@ final class Plugin {
 				'description'   => __( 'Checks links in small batches and lists broken, redirected and blocked ones. Never edits your content.', 'cokama-link-checker' ),
 				'icon'          => 'dashicons-admin-links',
 				'tagline'       => __( 'Gentle on shared hosting: five links at a time, with a pause in between.', 'cokama-link-checker' ),
-				'site_page_url' => 'https://iworks.ie/wp-tools/link-checker/',
+				'site_page_url' => 'https://cokama.com/tools/link-checker/',
 				'service_line'  => __( 'Rather someone kept your links working for you? iWorks Ireland can look after your site on a yearly plan →', 'cokama-link-checker' ),
 			)
 		);

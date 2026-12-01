@@ -70,9 +70,19 @@
 		}
 	}
 
+	function isExpiredSession(jqXHR) {
+		if (!jqXHR) {
+			return false;
+		}
+		if (jqXHR.status === 403) {
+			return true;
+		}
+		return typeof jqXHR.responseText === 'string' && jqXHR.responseText.trim() === '-1';
+	}
+
 	function failMessage(jqXHR, textStatus) {
 		var strings = cfg.strings || {};
-		if (jqXHR && (jqXHR.status === 403 || (jqXHR.responseText && jqXHR.responseText.indexOf('-1') !== -1))) {
+		if (isExpiredSession(jqXHR)) {
 			return strings.nonceFailed || strings.ajaxFailed;
 		}
 		if (jqXHR && jqXHR.status === 500) {

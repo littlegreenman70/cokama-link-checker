@@ -1,0 +1,21 @@
+.cokama-lc-progress {
+	height: 10px;
+	background: #dcdcde;
+	border-radius: 4px;
+	overflow: hidden;
+	max-width: 40rem;
+	margin: 0.5rem 0 1rem;
+}
+.cokama-lc-progress span {
+	display: block;
+	height: 100%;
+	width: 0;
+	background: #2271b1;
+	transition: width 0.2s ease;
+}
+.cokama-lc-actions {
+	margin: 1rem 0;
+}
+#cokama-lc-error {
+	margin: 0 0 1rem;
+}

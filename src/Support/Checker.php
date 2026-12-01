@@ -15,7 +15,7 @@ final class Checker {
 	const TIMEOUT    = 8;
 	const REDIRECTS  = 3;
 	const GET_BYTES  = 32768;
-	const USER_AGENT = 'Cokama Link Checker/1.2.19 (+https://iworks.ie/wp-tools/link-checker/)';
+	const USER_AGENT = 'Cokama Link Checker/1.2.20 (+https://iworks.ie/wp-tools/link-checker/)';
 
 	/**
 	 * Check one absolute URL and return group, code chain and final URL.

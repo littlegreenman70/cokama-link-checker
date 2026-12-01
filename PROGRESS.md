@@ -43,3 +43,7 @@
 - Renamed to Cokama Link Checker (`cokama-link-checker`, `COKAMA_LC_`, `cokama_lc_`).
 - Shared core 1.3.0 (`cokama/tools-core`).
 - Path helpers use WordPress directory APIs. Output escaped late.
+
+## 2026-12-01 (Prompt 15 follow-up)
+
+- Require tagged `cokama/tools-core` ^1.3 so CI can resolve the renamed core on GitHub main.

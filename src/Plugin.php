@@ -112,7 +112,7 @@ final class Plugin {
 		wp_enqueue_script(
 			'cokama-lc-admin',
 			COKAMA_LC_URL . 'assets/js/admin.js',
-			array( 'jquery', 'cokama-lc-iwt-core' ),
+			array( 'jquery', 'cokama_lc-iwt-core' ),
 			COKAMA_LC_VERSION,
 			true
 		);
@@ -142,7 +142,7 @@ final class Plugin {
 		wp_enqueue_style(
 			'cokama-lc-admin',
 			COKAMA_LC_URL . 'assets/css/admin.css',
-			array( 'cokama-lc-iwt-core' ),
+			array( 'cokama_lc-iwt-core' ),
 			COKAMA_LC_VERSION
 		);
 	}

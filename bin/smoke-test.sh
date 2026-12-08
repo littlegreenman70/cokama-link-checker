@@ -66,7 +66,7 @@ docker cp "$BUILD" "$WP:/var/www/html/wp-content/plugins/cokama-link-checker"
 docker exec "$WP" chown -R www-data:www-data /var/www/html/wp-content/plugins
 
 if wp plugin activate cokama-link-checker >/dev/null; then pass "activates"; else fail "activate"; fi
-if [ "$(wp plugin get cokama-link-checker --field=version)" = "1.2.20" ]; then pass "version 1.2.20"; else fail "version"; fi
+if [ "$(wp plugin get cokama-link-checker --field=version)" = "1.2.21" ]; then pass "version 1.2.21"; else fail "version"; fi
 
 TABLE="$(wp eval 'global $wpdb; echo (string) $wpdb->get_var( $wpdb->prepare( "SHOW TABLES LIKE %s", $wpdb->prefix . "cokama_lc_links" ) );')"
 if [ -n "$TABLE" ]; then pass "creates links table"; else fail "links table missing"; fi

@@ -59,9 +59,13 @@ final class LinksTable extends \WP_List_Table {
 	 */
 	protected function get_views() {
 		$counts  = Store::group_counts();
-		$current = isset( $_GET['status_group'] ) ? sanitize_key( wp_unslash( (string) $_GET['status_group'] ) ) : 'all'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$views   = array();
-		$labels  = array(
+		$current = 'all';
+		if ( isset( $_GET['_wpnonce'] )
+			&& wp_verify_nonce( sanitize_text_field( wp_unslash( (string) $_GET['_wpnonce'] ) ), 'cokama_lc_results' ) ) {
+			$current = isset( $_GET['status_group'] ) ? sanitize_key( wp_unslash( (string) $_GET['status_group'] ) ) : 'all';
+		}
+		$views  = array();
+		$labels = array(
 			'all'                    => __( 'All', 'cokama-link-checker' ),
 			Status::GROUP_BROKEN     => Status::label( Status::GROUP_BROKEN ),
 			Status::GROUP_SERVER     => Status::label( Status::GROUP_SERVER ),
@@ -73,8 +77,7 @@ final class LinksTable extends \WP_List_Table {
 		);
 		foreach ( $labels as $key => $label ) {
 			$count         = isset( $counts[ $key ] ) ? (int) $counts[ $key ] : 0;
-			$url           = add_query_arg( 'status_group', $key );
-			$url           = remove_query_arg( 'paged', $url );
+			$url           = wp_nonce_url( remove_query_arg( 'paged', add_query_arg( 'status_group', $key ) ), 'cokama_lc_results' );
 			$class         = $current === $key ? ' class="current"' : '';
 			$views[ $key ] = sprintf(
 				'<a href="%s"%s>%s <span class="count">(%d)</span></a>',
@@ -93,10 +96,15 @@ final class LinksTable extends \WP_List_Table {
 	 * @return void
 	 */
 	public function prepare_items() {
-		$per_page              = 20;
-		$paged                 = $this->get_pagenum();
-		$group                 = isset( $_GET['status_group'] ) ? sanitize_key( wp_unslash( (string) $_GET['status_group'] ) ) : 'all'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$search                = isset( $_REQUEST['s'] ) ? sanitize_text_field( wp_unslash( (string) $_REQUEST['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$per_page = 20;
+		$paged    = $this->get_pagenum();
+		$group    = 'all';
+		$search   = '';
+		if ( isset( $_REQUEST['_wpnonce'] )
+			&& wp_verify_nonce( sanitize_text_field( wp_unslash( (string) $_REQUEST['_wpnonce'] ) ), 'cokama_lc_results' ) ) {
+			$group  = isset( $_GET['status_group'] ) ? sanitize_key( wp_unslash( (string) $_GET['status_group'] ) ) : 'all';
+			$search = isset( $_REQUEST['s'] ) ? sanitize_text_field( wp_unslash( (string) $_REQUEST['s'] ) ) : '';
+		}
 		$args                  = array(
 			'status_group' => $group,
 			's'            => $search,

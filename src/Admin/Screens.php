@@ -65,7 +65,9 @@ final class Screens {
 				),
 			),
 			function ( $active ) {
-				if ( isset( $_GET['updated'] ) && '1' === sanitize_text_field( wp_unslash( (string) $_GET['updated'] ) ) ) { // phpcs:ignore WordPress.Security.NonceVerification.Recommended -- display-only flag from our redirect.
+				if ( isset( $_GET['updated'], $_GET['_wpnonce'] )
+					&& wp_verify_nonce( sanitize_text_field( wp_unslash( (string) $_GET['_wpnonce'] ) ), 'cokama_lc_updated' )
+					&& '1' === sanitize_text_field( wp_unslash( (string) $_GET['updated'] ) ) ) {
 					echo '<div class="notice notice-success is-dismissible"><p>' . esc_html__( 'Settings saved.', 'cokama-link-checker' ) . '</p></div>';
 				}
 				switch ( $active ) {
@@ -116,13 +118,19 @@ final class Screens {
 		}
 		$table = new LinksTable();
 		$table->prepare_items();
-		$group  = isset( $_GET['status_group'] ) ? sanitize_key( wp_unslash( (string) $_GET['status_group'] ) ) : 'all'; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
-		$search = isset( $_REQUEST['s'] ) ? sanitize_text_field( wp_unslash( (string) $_REQUEST['s'] ) ) : ''; // phpcs:ignore WordPress.Security.NonceVerification.Recommended
+		$group  = 'all';
+		$search = '';
+		if ( isset( $_GET['_wpnonce'] )
+			&& wp_verify_nonce( sanitize_text_field( wp_unslash( (string) $_GET['_wpnonce'] ) ), 'cokama_lc_results' ) ) {
+			$group  = isset( $_GET['status_group'] ) ? sanitize_key( wp_unslash( (string) $_GET['status_group'] ) ) : 'all';
+			$search = isset( $_REQUEST['s'] ) ? sanitize_text_field( wp_unslash( (string) $_REQUEST['s'] ) ) : '';
+		}
 		$export = admin_url( 'admin-post.php' );
 		echo '<div class="notice notice-error" id="cokama-lc-error" hidden></div>';
 		echo '<form method="get">';
 		echo '<input type="hidden" name="page" value="cokama-link-checker" />';
 		echo '<input type="hidden" name="tab" value="results" />';
+		wp_nonce_field( 'cokama_lc_results', '_wpnonce', false );
 		echo '<input type="hidden" name="status_group" value="' . esc_attr( $group ) . '" />';
 		$table->views();
 		$table->search_box( __( 'Search URLs or anchors', 'cokama-link-checker' ), 'cokama_lc' );
@@ -208,8 +216,8 @@ final class Screens {
 		check_admin_referer( 'cokama_lc_save_settings' );
 		$clean = Settings::sanitize(
 			array(
-				'post_types'    => isset( $_POST['post_types'] ) ? (array) wp_unslash( $_POST['post_types'] ) : array(), // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized -- sanitized in Settings::sanitize.
-				'post_statuses' => isset( $_POST['post_statuses'] ) ? (array) wp_unslash( $_POST['post_statuses'] ) : array(), // phpcs:ignore WordPress.Security.ValidatedSanitizedInput.InputNotSanitized
+				'post_types'    => isset( $_POST['post_types'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['post_types'] ) ) : array(),
+				'post_statuses' => isset( $_POST['post_statuses'] ) ? array_map( 'sanitize_key', (array) wp_unslash( $_POST['post_statuses'] ) ) : array(),
 				'custom_fields' => ! empty( $_POST['custom_fields'] ),
 				'scan_menus'    => ! empty( $_POST['scan_menus'] ),
 				'schedule'      => ! empty( $_POST['schedule'] ),
@@ -218,13 +226,16 @@ final class Screens {
 		update_option( Settings::OPTION, $clean );
 		Scheduler::sync( (bool) $clean['schedule'] );
 		wp_safe_redirect(
-			add_query_arg(
-				array(
-					'page'    => 'cokama-link-checker',
-					'tab'     => 'settings',
-					'updated' => '1',
+			wp_nonce_url(
+				add_query_arg(
+					array(
+						'page'    => 'cokama-link-checker',
+						'tab'     => 'settings',
+						'updated' => '1',
+					),
+					admin_url( 'admin.php' )
 				),
-				admin_url( 'admin.php' )
+				'cokama_lc_updated'
 			)
 		);
 		exit;

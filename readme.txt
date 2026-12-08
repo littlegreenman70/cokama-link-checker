@@ -4,7 +4,7 @@ Tags: broken links, link checker, seo, 404, crawl
 Requires at least: 6.5
 Tested up to: 7.1
 Requires PHP: 7.4
-Stable tag: 1.2.20
+Stable tag: 1.2.21
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -12,7 +12,7 @@ Checks links on your pages in small batches and lists broken, redirected and blo
 
 == Description ==
 
-Cokama Cokama Link Checker looks through your posts and pages for links, then checks them a few at a time so shared hosting stays happy.
+Cokama Link Checker looks through your posts and pages for links, then checks them a few at a time so shared hosting stays happy.
 
 **Nothing locked, no Pro version.** The full checker is in this plugin.
 
@@ -60,11 +60,12 @@ Yes. There is no paid upgrade inside this plugin.
 
 == External services ==
 
-This plugin contacts each URL linked from your content to check it. It sends a HEAD request (and a GET of at most 32 KB if HEAD returns any 4xx or is not useful) with the User-Agent `Cokama Link Checker/1.2.20 (+https://cokama.com/tools/link-checker/)`. That happens only when you run a scan, when a weekly scan you switched on is running, or when you click Recheck. Nothing is sent to iWorks.
+This plugin contacts each URL linked from your content to check it. It sends a HEAD request (and a GET of at most 32 KB if HEAD returns any 4xx or is not useful) with the User-Agent `Cokama Link Checker/1.2.21 (+https://cokama.com/tools/link-checker/)`. That happens only when you run a scan, when a weekly scan you switched on is running, or when you click Recheck. Nothing is sent to iWorks.
 
 == Changelog ==
 
-= 1.2.20 =
+= 1.2.21 =
+* Stricter input sanitising and safer database queries. Readme wording.
 * Renamed to Cokama Link Checker. Improved file path handling and output escaping.
 * Plugin links now point to cokama.com.
 
@@ -83,7 +84,7 @@ This plugin contacts each URL linked from your content to check it. It sends a H
 
 == Upgrade Notice ==
 
-= 1.2.20 =
+= 1.2.21 =
 Renamed to Cokama Link Checker. Improved file path handling and output escaping. Plugin links now point to cokama.com.
 
 = 1.2.19 =

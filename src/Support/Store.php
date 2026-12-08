@@ -8,7 +8,7 @@
 namespace Cokama\LinkChecker\Support;
 
 /**
- * Persistence for `{$wpdb->prefix}cokama_lc_links`.
+ * Persistence for `%i`.
  */
 final class Store {
 
@@ -82,7 +82,8 @@ final class Store {
 		$zero    = 0;
 		$wpdb->query( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
-				"INSERT INTO {$wpdb->prefix}cokama_lc_links (post_id, object_type, url_hash, url, anchor_text, scan_id, status_group, status_code, final_url, last_checked, previous_status, ignored, checked_scan_id) VALUES (%d, %s, %s, %s, %s, %s, %s, %s, %s, NULL, %s, %d, NULL) ON DUPLICATE KEY UPDATE object_type = %s, url = %s, anchor_text = %s, scan_id = %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table from prefix.
+				'INSERT INTO %i (post_id, object_type, url_hash, url, anchor_text, scan_id, status_group, status_code, final_url, last_checked, previous_status, ignored, checked_scan_id) VALUES (%d, %s, %s, %s, %s, %s, %s, %s, %s, NULL, %s, %d, NULL) ON DUPLICATE KEY UPDATE object_type = %s, url = %s, anchor_text = %s, scan_id = %s',
+				self::table(),
 				$post_id,
 				$otype,
 				$hash,
@@ -113,7 +114,8 @@ final class Store {
 		// phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 		return (int) $wpdb->query(
 			$wpdb->prepare(
-				"DELETE FROM {$wpdb->prefix}cokama_lc_links WHERE scan_id <> %s", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared -- table from prefix.
+				'DELETE FROM %i WHERE scan_id <> %s',
+				self::table(),
 				$scan_id
 			)
 		);
@@ -132,7 +134,8 @@ final class Store {
 		$table = self::table();
 		$row   = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
-				"SELECT status_group FROM {$wpdb->prefix}cokama_lc_links WHERE id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				'SELECT status_group FROM %i WHERE id = %d',
+				self::table(),
 				$id
 			),
 			ARRAY_A
@@ -180,14 +183,16 @@ final class Store {
 		if ( '' === $scan_id ) {
 			$ids = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 				$wpdb->prepare(
-					"SELECT id FROM {$wpdb->prefix}cokama_lc_links WHERE url_hash = %s AND ignored = 0 AND checked_scan_id IS NULL", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					'SELECT id FROM %i WHERE url_hash = %s AND ignored = 0 AND checked_scan_id IS NULL',
+					self::table(),
 					$hash
 				)
 			);
 		} else {
 			$ids = $wpdb->get_col( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 				$wpdb->prepare(
-					"SELECT id FROM {$wpdb->prefix}cokama_lc_links WHERE url_hash = %s AND ignored = 0 AND (checked_scan_id IS NULL OR checked_scan_id <> %s)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					'SELECT id FROM %i WHERE url_hash = %s AND ignored = 0 AND (checked_scan_id IS NULL OR checked_scan_id <> %s)',
+					self::table(),
 					$hash,
 					$scan_id
 				)
@@ -217,7 +222,8 @@ final class Store {
 		if ( '' === $scan_id ) {
 			$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 				$wpdb->prepare(
-					"SELECT id, url, url_hash FROM {$wpdb->prefix}cokama_lc_links WHERE ignored = 0 AND checked_scan_id IS NULL ORDER BY id ASC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					'SELECT id, url, url_hash FROM %i WHERE ignored = 0 AND checked_scan_id IS NULL ORDER BY id ASC LIMIT %d',
+					self::table(),
 					(int) $limit
 				),
 				ARRAY_A
@@ -225,7 +231,8 @@ final class Store {
 		} else {
 			$rows = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 				$wpdb->prepare(
-					"SELECT id, url, url_hash FROM {$wpdb->prefix}cokama_lc_links WHERE ignored = 0 AND (checked_scan_id IS NULL OR checked_scan_id <> %s) ORDER BY id ASC LIMIT %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+					'SELECT id, url, url_hash FROM %i WHERE ignored = 0 AND (checked_scan_id IS NULL OR checked_scan_id <> %s) ORDER BY id ASC LIMIT %d',
+					self::table(),
 					$scan_id,
 					(int) $limit
 				),
@@ -248,11 +255,12 @@ final class Store {
 			$scan_id = isset( $state['scan_id'] ) ? (string) $state['scan_id'] : '';
 		}
 		if ( '' === $scan_id ) {
-			return (int) $wpdb->get_var( "SELECT COUNT(*) FROM {$wpdb->prefix}cokama_lc_links WHERE ignored = 0 AND checked_scan_id IS NULL" ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+			return (int) $wpdb->get_var( $wpdb->prepare( 'SELECT COUNT(*) FROM %i WHERE ignored = 0 AND checked_scan_id IS NULL', self::table() ) ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,
 		}
 		return (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->prefix}cokama_lc_links WHERE ignored = 0 AND (checked_scan_id IS NULL OR checked_scan_id <> %s)", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				'SELECT COUNT(*) FROM %i WHERE ignored = 0 AND (checked_scan_id IS NULL OR checked_scan_id <> %s)',
+				self::table(),
 				$scan_id
 			)
 		);
@@ -303,7 +311,8 @@ final class Store {
 		$ignored_group = Status::GROUP_IGNORED;
 		$rows          = $wpdb->get_results( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
-				"SELECT * FROM {$wpdb->prefix}cokama_lc_links WHERE ( (%s = 'all' AND ignored = 0) OR (%s = %s AND ignored = 1) OR (%s <> 'all' AND %s <> %s AND ignored = 0 AND status_group = %s) ) AND (%s = '' OR url LIKE %s OR anchor_text LIKE %s) ORDER BY id DESC LIMIT %d OFFSET %d",
+				"SELECT * FROM %i WHERE ( (%s = 'all' AND ignored = 0) OR (%s = %s AND ignored = 1) OR (%s <> 'all' AND %s <> %s AND ignored = 0 AND status_group = %s) ) AND (%s = '' OR url LIKE %s OR anchor_text LIKE %s) ORDER BY id DESC LIMIT %d OFFSET %d",
+				self::table(),
 				$group,
 				$group,
 				$ignored_group,
@@ -336,7 +345,8 @@ final class Store {
 		$ignored_group = Status::GROUP_IGNORED;
 		return (int) $wpdb->get_var( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
-				"SELECT COUNT(*) FROM {$wpdb->prefix}cokama_lc_links WHERE ( (%s = 'all' AND ignored = 0) OR (%s = %s AND ignored = 1) OR (%s <> 'all' AND %s <> %s AND ignored = 0 AND status_group = %s) ) AND (%s = '' OR url LIKE %s OR anchor_text LIKE %s)",
+				"SELECT COUNT(*) FROM %i WHERE ( (%s = 'all' AND ignored = 0) OR (%s = %s AND ignored = 1) OR (%s <> 'all' AND %s <> %s AND ignored = 0 AND status_group = %s) ) AND (%s = '' OR url LIKE %s OR anchor_text LIKE %s)",
+				self::table(),
 				$group,
 				$group,
 				$ignored_group,
@@ -368,7 +378,7 @@ final class Store {
 			Status::GROUP_UNCHECKED  => 0,
 			Status::GROUP_IGNORED    => 0,
 		);
-		$rows   = $wpdb->get_results( "SELECT status_group, ignored, COUNT(*) AS c FROM {$wpdb->prefix}cokama_lc_links GROUP BY status_group, ignored", ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+		$rows   = $wpdb->get_results( $wpdb->prepare( 'SELECT status_group, ignored, COUNT(*) AS c FROM %i GROUP BY status_group, ignored', self::table() ), ARRAY_A ); // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching,
 		if ( ! is_array( $rows ) ) {
 			return $counts;
 		}
@@ -397,7 +407,8 @@ final class Store {
 		global $wpdb;
 		$row = $wpdb->get_row( // phpcs:ignore WordPress.DB.DirectDatabaseQuery.DirectQuery,WordPress.DB.DirectDatabaseQuery.NoCaching
 			$wpdb->prepare(
-				"SELECT * FROM {$wpdb->prefix}cokama_lc_links WHERE id = %d", // phpcs:ignore WordPress.DB.PreparedSQL.InterpolatedNotPrepared
+				'SELECT * FROM %i WHERE id = %d',
+				self::table(),
 				$id
 			),
 			ARRAY_A

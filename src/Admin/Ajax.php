@@ -101,8 +101,9 @@ final class Ajax {
 	 * @return void
 	 */
 	public function recheck() {
+		check_ajax_referer( 'cokama_lc_scan', 'nonce' );
 		$this->guard();
-		$id  = isset( $_POST['id'] ) ? absint( wp_unslash( $_POST['id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing -- guard() checks nonce.
+		$id  = isset( $_POST['id'] ) ? absint( wp_unslash( $_POST['id'] ) ) : 0;
 		$row = Store::get( $id );
 		if ( null === $row ) {
 			wp_send_json_error(
@@ -125,9 +126,10 @@ final class Ajax {
 	 * @return void
 	 */
 	public function ignore() {
+		check_ajax_referer( 'cokama_lc_scan', 'nonce' );
 		$this->guard();
-		$id     = isset( $_POST['id'] ) ? absint( wp_unslash( $_POST['id'] ) ) : 0; // phpcs:ignore WordPress.Security.NonceVerification.Missing
-		$ignore = isset( $_POST['ignore'] ) ? (int) $_POST['ignore'] : 1; // phpcs:ignore WordPress.Security.NonceVerification.Missing
+		$id     = isset( $_POST['id'] ) ? absint( wp_unslash( $_POST['id'] ) ) : 0;
+		$ignore = isset( $_POST['ignore'] ) ? absint( wp_unslash( $_POST['ignore'] ) ) : 1;
 		Store::set_ignored( $id, 1 === $ignore );
 		wp_send_json_success( array( 'ignored' => 1 === $ignore ) );
 	}

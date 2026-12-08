@@ -1,4 +1,4 @@
-# Cokama Cokama Link Checker
+# Cokama Link Checker
 
 Free WordPress plugin that checks links on your site in small batches. Built on [`cokama-tools-core`](https://github.com/littlegreenman70/cokama-tools-core).
 

@@ -1,6 +1,6 @@
 <?php
 /**
- * Uninstall cleanup for Cokama Cokama Link Checker.
+ * Uninstall cleanup for Cokama Link Checker.
  *
  * @package Cokama\LinkChecker
  */

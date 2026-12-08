@@ -1,5 +1,5 @@
 <?xml version="1.0"?>
-<ruleset name="Cokama Cokama Link Checker">
+<ruleset name="Cokama Link Checker">
 	<description>WordPress Coding Standards for cokama-link-checker.</description>
 
 	<file>cokama-link-checker.php</file>

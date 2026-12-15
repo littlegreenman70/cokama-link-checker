@@ -22,3 +22,11 @@
 | 2026-11-30 | CSV formula prefix with a single quote | Cells starting with `=`, `+`, `-`, `@`, tab or CR are prefixed so spreadsheets do not run them as formulas. |
 | 2026-11-30 | Plugin URI and Author URI stay different | Plugin URI `https://iworks.ie/wp-tools/link-checker/`, Author URI `https://iworks.ie/`. |
 | 2026-11-30 | Bump plugin to 1.2.19; leave `DB_VERSION` at 1.0.1 | Align with the suite. Schema did not change. |
+
+## Prompt 15: translation pass (2026-12-15)
+
+- Shipped draft translations for de_DE, fr_FR, es_ES, it_IT and nl_NL; Irish (ga_IE) excluded for v1. Every .po header carries `X-Generator: Cokama draft` and a translator comment asking for a native speaker review.
+- Core text domain is the literal `cokama-tools-core` in `cokama-tools-core` source; the build/Strauss post-step rewrites it to the plugin slug in bundled `vendor-prefixed`, so the plugin POT includes core strings and core strings translate under the plugin domain.
+- Free wordpress.org plugins do not call `load_plugin_textdomain()`; `Domain Path: /languages` is kept. JavaScript uses `wp.i18n`, `wp_set_script_translations()` and `wp i18n make-json --no-purge`.
+- `bin/check-i18n.sh` skips `build/` artifacts so prebuilt bundles are not scanned as source.
+- Version stays 1.2.21, Stable tag unchanged. No zip built or replaced, no SVN commit and no wordpress.org submission in this prompt.

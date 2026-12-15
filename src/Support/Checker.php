@@ -171,7 +171,7 @@ final class Checker {
 		if ( ! empty( $followed['too_many'] ) ) {
 			return array(
 				'group'     => Status::GROUP_UNVERIFIED,
-				'code'      => 'Too many redirects',
+				'code'      => __( 'Too many redirects', 'cokama-link-checker' ),
 				'final_url' => $final_url,
 				'error'     => '',
 			);

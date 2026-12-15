@@ -51,6 +51,10 @@ A 401, 403, 429, 999 or a timeout often means the other site blocked the checker
 
 Yes. There is no paid upgrade inside this plugin.
 
+= Can I help translate it? =
+
+Yes. Translations can be improved on translate.wordpress.org.
+
 == Screenshots ==
 
 1. Scan running in small batches so shared hosting stays usable.
@@ -65,6 +69,7 @@ This plugin contacts each URL linked from your content to check it. It sends a H
 == Changelog ==
 
 = 1.2.21 =
+* Translation ready, with German, French, Spanish, Italian and Dutch included.
 * Stricter input sanitising and safer database queries. Readme wording.
 * Renamed to Cokama Link Checker. Improved file path handling and output escaping.
 * Plugin links now point to cokama.com.

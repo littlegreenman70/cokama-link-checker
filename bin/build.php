@@ -26,7 +26,12 @@ if ( 0 !== $code ) {
 	exit( $code );
 }
 
-$pot_cmd = 'wp i18n make-pot . languages/cokama-link-checker.pot --domain=cokama-link-checker --include=cokama-link-checker.php,uninstall.php,src,vendor-prefixed --exclude=vendor,build,tests,bin,.github,.wordpress-org 2>/dev/null';
+passthru( 'php bin/rewrite-core-domain.php vendor-prefixed', $code );
+if ( 0 !== $code ) {
+	exit( $code );
+}
+
+$pot_cmd = 'wp i18n make-pot . languages/cokama-link-checker.pot --domain=cokama-link-checker --include=cokama-link-checker.php,uninstall.php,src,assets,vendor-prefixed --exclude=vendor,build,tests,bin,.github,.wordpress-org,assets/vendor,node_modules 2>/dev/null';
 passthru( $pot_cmd, $pot_code );
 if ( 0 !== $pot_code ) {
 	fwrite( STDERR, "Warning: wp i18n make-pot failed (code {$pot_code}); continuing build.\n" );
@@ -39,6 +44,8 @@ foreach ( glob( $root . '/languages/*.pot' ) as $pot_file ) {
 		file_put_contents( $pot_file, $contents );
 	}
 }
+
+passthru( 'wp i18n make-json languages --no-purge --domain=cokama-link-checker' );
 
 
 $distignore = array();

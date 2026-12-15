@@ -19,6 +19,19 @@ if ( ! $cokama_lc_suite ) {
 	$cokama_lc_suite = 'unit';
 }
 
+if ( 'integration' !== $cokama_lc_suite && ! function_exists( '__' ) ) {
+	/**
+	 * Minimal gettext fallback for unit tests.
+	 *
+	 * @param string $text   Text.
+	 * @param string $domain Text domain.
+	 * @return string
+	 */
+	function __( $text, $domain = 'default' ) { // phpcs:ignore WordPress.NamingConventions.PrefixAllGlobals.NonPrefixedFunctionFound
+		return $text;
+	}
+}
+
 if ( 'integration' === $cokama_lc_suite ) {
 	$cokama_lc_wp_tests = getenv( 'WP_TESTS_DIR' );
 	if ( ! $cokama_lc_wp_tests ) {

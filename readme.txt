@@ -4,7 +4,7 @@ Tags: broken links, link checker, seo, 404, crawl
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.2.21
+Stable tag: 1.2.22
 License: GPLv2 or later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -64,9 +64,12 @@ Yes. Translations can be improved on translate.wordpress.org.
 
 == External services ==
 
-This plugin contacts each URL linked from your content to check it. It sends a HEAD request (and a GET of at most 32 KB if HEAD returns any 4xx or is not useful) with the User-Agent `Cokama Link Checker/1.2.21 (+https://cokama.com/tools/link-checker/)`. That happens only when you run a scan, when a weekly scan you switched on is running, or when you click Recheck. Nothing is sent to iWorks.
+This plugin contacts each URL linked from your content to check it. It sends a HEAD request (and a GET of at most 32 KB if HEAD returns any 4xx or is not useful) with the User-Agent `Cokama Link Checker/1.2.22 (+https://cokama.com/tools/link-checker/)`. That happens only when you run a scan, when a weekly scan you switched on is running, or when you click Recheck. Nothing is sent to iWorks.
 
 == Changelog ==
+
+= 1.2.22 =
+* Version 1.2.22.
 
 = 1.2.21 =
 * Translation ready, with German, French, Spanish, Italian and Dutch included.
@@ -88,6 +91,9 @@ This plugin contacts each URL linked from your content to check it. It sends a H
 * First public release.
 
 == Upgrade Notice ==
+
+= 1.2.22 =
+Version 1.2.22.
 
 = 1.2.21 =
 Renamed to Cokama Link Checker. Improved file path handling and output escaping. Plugin links now point to cokama.com.

@@ -3,7 +3,7 @@
  * Plugin Name:       Cokama Link Checker
  * Plugin URI:        https://cokama.com/tools/link-checker/
  * Description:       Checks links on your pages in small batches and lists broken, redirected and blocked ones. It never edits your content.
- * Version:           1.2.21
+ * Version:           1.2.22
  * Requires at least: 6.5
  * Requires PHP:      7.4
  * Author:            iWorks Ireland
@@ -18,7 +18,7 @@
 
 defined( 'ABSPATH' ) || exit;
 
-define( 'COKAMA_LC_VERSION', '1.2.21' );
+define( 'COKAMA_LC_VERSION', '1.2.22' );
 define( 'COKAMA_LC_FILE', __FILE__ );
 define( 'COKAMA_LC_PATH', plugin_dir_path( __FILE__ ) );
 define( 'COKAMA_LC_URL', plugin_dir_url( __FILE__ ) );

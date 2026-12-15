@@ -69,7 +69,7 @@ This plugin contacts each URL linked from your content to check it. It sends a H
 == Changelog ==
 
 = 1.2.22 =
-* Version 1.2.22.
+* Maintenance release.
 
 = 1.2.21 =
 * Translation ready, with German, French, Spanish, Italian and Dutch included.

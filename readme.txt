@@ -29,7 +29,7 @@ It never edits your posts. It does not rewrite URLs in content. You get a list w
 * Checks relative and same-site http(s) links, including the www twin of your home host
 * Optional weekly background scan that re-checks every stored link (off by default)
 
-More free plugins and help from iWorks Ireland: https://cokama.com/tools/
+More free plugins and help from iWorks Ireland: https://cokama.com/plugins/
 
 == Installation ==
 
@@ -64,7 +64,7 @@ Yes. Translations can be improved on translate.wordpress.org.
 
 == External services ==
 
-This plugin contacts each URL linked from your content to check it. It sends a HEAD request (and a GET of at most 32 KB if HEAD returns any 4xx or is not useful) with the User-Agent `Cokama Link Checker/1.2.22 (+https://cokama.com/tools/link-checker/)`. That happens only when you run a scan, when a weekly scan you switched on is running, or when you click Recheck. Nothing is sent to iWorks.
+This plugin contacts each URL linked from your content to check it. It sends a HEAD request (and a GET of at most 32 KB if HEAD returns any 4xx or is not useful) with the User-Agent `Cokama Link Checker/1.2.22 (+https://cokama.com/plugins/link-checker/)`. That happens only when you run a scan, when a weekly scan you switched on is running, or when you click Recheck. Nothing is sent to iWorks.
 
 == Changelog ==
 

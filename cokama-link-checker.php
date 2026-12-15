@@ -1,7 +1,7 @@
 <?php
 /**
  * Plugin Name:       Cokama Link Checker
- * Plugin URI:        https://cokama.com/tools/link-checker/
+ * Plugin URI:        https://cokama.com/plugins/link-checker/
  * Description:       Checks links on your pages in small batches and lists broken, redirected and blocked ones. It never edits your content.
  * Version:           1.2.22
  * Requires at least: 6.5

@@ -1,0 +1,687 @@
+# Draft translation, needs a native speaker review
+# Copyright (C) 2026 iWorks Ireland
+# This file is distributed under the GPL-2.0-or-later.
+msgid ""
+msgstr ""
+"Project-Id-Version: Cokama Link Checker 1.2.22\n"
+"Report-Msgid-Bugs-To: https://wordpress.org/support/plugin/cokama-link-checker\n"
+"POT-Creation-Date: 2026-12-15T18:05:58+00:00\n"
+"PO-Revision-Date: 2026-12-15 18:00+0000\n"
+"Last-Translator: Cokama draft\n"
+"Language-Team: French\n"
+"Language: fr_FR\n"
+"MIME-Version: 1.0\n"
+"Content-Type: text/plain; charset=UTF-8\n"
+"Content-Transfer-Encoding: 8bit\n"
+"Plural-Forms: nplurals=2; plural=(n > 1);\n"
+"X-Domain: cokama-link-checker\n"
+"X-Generator: Cokama draft\n"
+
+#. Plugin Name of the plugin
+#: cokama-link-checker.php src/Plugin.php:75
+msgid "Cokama Link Checker"
+msgstr "Cokama Link Checker"
+
+#. Plugin URI of the plugin
+#: cokama-link-checker.php
+msgid "https://cokama.com/tools/link-checker/"
+msgstr "https://cokama.com/tools/link-checker/"
+
+#. Description of the plugin
+#: cokama-link-checker.php
+msgid ""
+"Checks links on your pages in small batches and lists broken, redirected and"
+" blocked ones. It never edits your content."
+msgstr ""
+"Vérifier les liens sur vos pages en petits lots et listes cassés, redirigés "
+"et bloqués. Il ne modifie jamais votre contenu."
+
+#. Author of the plugin
+#: cokama-link-checker.php
+msgid "iWorks Ireland"
+msgstr "iWorks Ireland"
+
+#. Author URI of the plugin
+#: cokama-link-checker.php
+msgid "https://cokama.com/"
+msgstr "https://cokama.com/"
+
+#. translators: 1: required PHP version, 2: current PHP version
+#: cokama-link-checker.php:47
+#, php-format
+msgid ""
+"Cokama Link Checker requires PHP %1$s or higher. This site is running PHP "
+"%2$s."
+msgstr ""
+"Cokama Link Checker exige PHP %1$s ou plus. Ce site est en cours d'exécution"
+" PHP %2$s."
+
+#. translators: 1: required WordPress version, 2: current WordPress version
+#: cokama-link-checker.php:60
+#, php-format
+msgid ""
+"Cokama Link Checker requires WordPress %1$s or higher. This site is running "
+"WordPress %2$s."
+msgstr ""
+"Cokama Link Checker exige WordPress %1$s ou plus. Ce site est en cours "
+"d'exécution WordPress %2$s."
+
+#: cokama-link-checker.php:71
+msgid ""
+"Cokama Link Checker is missing its vendor-prefixed library. Run composer "
+"install, or install the release zip from cokama.com."
+msgstr ""
+"Cokama Link Checker manque sa bibliothèque préfixée par le fournisseur. "
+"Exécutez l'installation du compositeur, ou installez le zip de libération "
+"depuis cokama.com."
+
+#: cokama-link-checker.php:101
+msgid "Cokama Link Checker could not load its shared tools library."
+msgstr ""
+"Cokama Link Checker n'a pas pu charger sa bibliothèque d'outils partagés."
+
+#: src/Admin/Ajax.php:111
+msgid "That link is no longer in the list. Run a scan again."
+msgstr "Ce lien n'est plus dans la liste. Encore un scan."
+
+#: src/Admin/Ajax.php:148
+msgid "You do not have permission to run the link checker."
+msgstr "Vous n'avez pas la permission d'exécuter le vérificateur de liens."
+
+#: src/Admin/LinksTable.php:38
+msgid "URL"
+msgstr "URL"
+
+#: src/Admin/LinksTable.php:39
+msgid "Status"
+msgstr "Statut"
+
+#: src/Admin/LinksTable.php:40
+msgid "Anchor"
+msgstr "Ancrage"
+
+#: src/Admin/LinksTable.php:41
+msgid "In"
+msgstr "Dans"
+
+#: src/Admin/LinksTable.php:42
+msgid "Last checked"
+msgstr "Dernière vérification"
+
+#: src/Admin/LinksTable.php:69
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:118
+#: vendor-prefixed/assets/js/iwt-core.js:250
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:250
+msgid "All"
+msgstr "Tout"
+
+#: src/Admin/LinksTable.php:136
+msgid "Recheck"
+msgstr "Revérifier"
+
+#: src/Admin/LinksTable.php:139
+msgid "Stop ignoring"
+msgstr "Arrête de ignorer."
+
+#: src/Admin/LinksTable.php:141
+msgid "Ignore"
+msgstr "Ignorer"
+
+#: src/Admin/LinksTable.php:186
+msgid "Menu item"
+msgstr "Élément de menu"
+
+#: src/Admin/LinksTable.php:198
+msgid "Edit"
+msgstr "Modifier"
+
+#: src/Admin/LinksTable.php:201
+msgid "View"
+msgstr "Affichage"
+
+#: src/Admin/Screens.php:54 src/Admin/Screens.php:214
+#: src/Admin/Screens.php:251
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:104
+msgid "Sorry, you are not allowed to access this page."
+msgstr "Désolé, vous n'êtes pas autorisé à accéder à cette page."
+
+#: src/Admin/Screens.php:62
+msgid "Scan"
+msgstr "Analyse"
+
+#: src/Admin/Screens.php:63
+msgid "Results"
+msgstr "Résultats"
+
+#: src/Admin/Screens.php:64
+msgid "Settings"
+msgstr "Paramètres"
+
+#: src/Admin/Screens.php:71
+msgid "Settings saved."
+msgstr "Paramètres enregistrés."
+
+#: src/Admin/Screens.php:96
+msgid ""
+"Checks links in small batches of five, with a one-second pause between "
+"batches, so shared hosting stays happy. It never edits your posts."
+msgstr ""
+"Vérifie les liens en petits lots de cinq, avec une pause d'une seconde entre"
+" les lots, de sorte que l'hébergement partagé reste heureux. Il ne modifie "
+"jamais vos messages."
+
+#: src/Admin/Screens.php:97
+msgid "Not running."
+msgstr "Ne pas courir."
+
+#: src/Admin/Screens.php:101
+msgid "Start scan"
+msgstr "Démarrer l'analyse"
+
+#: src/Admin/Screens.php:102
+msgid "Pause"
+msgstr "Pause"
+
+#: src/Admin/Screens.php:103
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:72
+msgid "Resume"
+msgstr "Reprendre"
+
+#: src/Admin/Screens.php:106
+msgid ""
+"A scan is already in progress. Resume to continue from where it stopped."
+msgstr ""
+"Un scan est déjà en cours. Reprendre pour continuer d'où il s'est arrêté."
+
+#: src/Admin/Screens.php:136
+msgid "Search URLs or anchors"
+msgstr "Rechercher les URLs ou les ancres"
+
+#: src/Admin/Screens.php:144
+msgid "Export this view as CSV"
+msgstr "Exporter cette vue sous la cote CSV"
+
+#: src/Admin/Screens.php:160
+msgid "Post types to scan"
+msgstr "Postez les types à analyser"
+
+#: src/Admin/Screens.php:172
+msgid "Post statuses"
+msgstr "Statuts"
+
+#: src/Admin/Screens.php:174
+msgid "Published"
+msgstr "Publié"
+
+#: src/Admin/Screens.php:175
+msgid "Draft"
+msgstr "Projet"
+
+#: src/Admin/Screens.php:176
+msgid "Private"
+msgstr "Privé"
+
+#: src/Admin/Screens.php:185
+msgid "Custom fields"
+msgstr "Champs personnalisés"
+
+#: src/Admin/Screens.php:189
+msgid "Also scan custom field values (off by default)."
+msgstr ""
+"Analysez également les valeurs de champ personnalisées (désactivées par "
+"défaut)."
+
+#: src/Admin/Screens.php:190
+msgid "Menus"
+msgstr "Menus"
+
+#: src/Admin/Screens.php:194
+msgid "Scan custom links in menus (on by default)."
+msgstr "Scanner les liens personnalisés dans les menus (par défaut)."
+
+#: src/Admin/Screens.php:195
+msgid "Weekly background scan"
+msgstr "Analyse hebdomadaire des antécédents"
+
+#: src/Admin/Screens.php:200
+msgid ""
+"Once a week, check five links every five minutes until finished (off by "
+"default)."
+msgstr ""
+"Une fois par semaine, vérifiez cinq liens toutes les cinq minutes jusqu'à la"
+" fin (arrêt par défaut)."
+
+#: src/Admin/Screens.php:203
+msgid "Save settings"
+msgstr "Enregistrer les paramètres"
+
+#: src/Plugin.php:80
+msgid ""
+"Checks links in small batches and lists broken, redirected and blocked ones."
+" Never edits your content."
+msgstr ""
+"Vérifie les liens en petits lots et les listes cassées, redirigées et "
+"bloquées. Ne modifie jamais votre contenu."
+
+#: src/Plugin.php:82
+msgid ""
+"Gentle on shared hosting: five links at a time, with a pause in between."
+msgstr ""
+"Doucement sur l'hébergement partagé : cinq liens à la fois, avec une pause "
+"entre les deux."
+
+#: src/Plugin.php:84
+msgid ""
+"Rather someone kept your links working for you? iWorks Ireland can look "
+"after your site on a yearly plan →"
+msgstr ""
+"Quelqu'un a plutôt gardé vos liens pour vous ? iWorks Ireland peut s'occuper"
+" de votre site sur un plan annuel →"
+
+#: src/Plugin.php:91 src/Plugin.php:92
+msgid "Link Checker"
+msgstr "Vérificateur de liens"
+
+#: src/Plugin.php:129
+msgid "Checking links…"
+msgstr "Vérification des liens..."
+
+#: src/Plugin.php:130
+msgid "Collecting links from your pages…"
+msgstr "Recueillir des liens à partir de vos pages..."
+
+#: src/Plugin.php:131
+msgid "Checking a small batch of links…"
+msgstr "Vérification d'un petit lot de liens..."
+
+#: src/Plugin.php:132
+msgid "Scan finished."
+msgstr "Le scanner est terminé."
+
+#: src/Plugin.php:133
+msgid "Paused. Click Resume to continue from here."
+msgstr "Pause. Cliquez sur Reprendre pour continuer à partir d'ici."
+
+#: src/Plugin.php:134 src/Support/Scanner.php:28
+msgid "Another check is already running. Trying again shortly."
+msgstr "Un autre chèque est déjà en cours. J'essaie de nouveau."
+
+#: src/Plugin.php:135
+msgid ""
+"The scan stopped because the request failed. Check you are still logged in, "
+"then click Resume. If this keeps happening, try a smaller site or ask your "
+"host about the PHP time limit."
+msgstr ""
+"Le scan s'est arrêté parce que la requête a échoué. Vérifiez que vous êtes "
+"toujours connecté, puis cliquez sur Reprendre. Si cela continue à se "
+"produire, essayez un site plus petit ou demandez à votre hôte de connaître "
+"la limite de temps PHP."
+
+#: src/Plugin.php:136
+msgid ""
+"Your login session expired. Refresh this page, then click Resume. The scan "
+"will continue from where it stopped."
+msgstr ""
+"Votre session de connexion a expiré. Rafraîchir cette page, puis cliquez sur"
+" Reprendre. Le scan va continuer d'où il s'est arrêté."
+
+#: src/Plugin.php:137
+msgid ""
+"The server took too long to answer. Click Resume to try the same batch "
+"again."
+msgstr ""
+"Le serveur a mis trop de temps à répondre. Cliquez sur Reprendre pour "
+"essayer le même lot à nouveau."
+
+#: src/Plugin.php:138
+msgid ""
+"The server returned an error (HTTP 500). Click Resume. If it happens again, "
+"look in wp-content/debug.log."
+msgstr ""
+"Le serveur a retourné une erreur (HTTP 500). Cliquez sur Résumer. Si cela se"
+" reproduit, regardez dans wp-content/debug.log."
+
+#: src/Plugin.php:139
+msgid ""
+"Could not update that ignore setting. Check you are still logged in, then "
+"try again."
+msgstr ""
+"Impossible de mettre à jour ce paramètre. Vérifiez que vous êtes toujours "
+"connecté, puis essayez à nouveau."
+
+#: src/Support/Checker.php:174
+msgid "Too many redirects"
+msgstr "Trop de redirections"
+
+#: src/Support/Scanner.php:47 src/Support/Scanner.php:280
+msgid "Paused."
+msgstr "Pause."
+
+#: src/Support/Scheduler.php:43
+msgid "Every five minutes (Cokama Link Checker)"
+msgstr "Toutes les cinq minutes (Cokama Link Checker)"
+
+#: src/Support/Scheduler.php:123
+msgid "Not scheduled."
+msgstr "Pas prévu."
+
+#. translators: %s: local datetime
+#: src/Support/Scheduler.php:127
+#, php-format
+msgid "Next weekly scan: %s"
+msgstr "Prochain balayage hebdomadaire: %s"
+
+#: src/Support/Status.php:93
+msgid "OK"
+msgstr "Très bien."
+
+#: src/Support/Status.php:95
+msgid "Broken"
+msgstr "Brûlé"
+
+#: src/Support/Status.php:97
+msgid "Server error"
+msgstr "Erreur du serveur"
+
+#: src/Support/Status.php:99
+msgid "Couldn't verify"
+msgstr "Impossible de vérifier"
+
+#: src/Support/Status.php:101
+msgid "Redirected"
+msgstr "Réorienté"
+
+#: src/Support/Status.php:103
+msgid "Ignored"
+msgstr "Ignorées"
+
+#: src/Support/Status.php:105
+msgid "Not checked yet"
+msgstr "Pas encore vérifié"
+
+#: vendor-prefixed/cokama/tools-core/src/Report.php:56
+msgid "Site"
+msgstr "Site"
+
+#: vendor-prefixed/cokama/tools-core/src/Report.php:59
+msgid "Date"
+msgstr "Date"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:51
+msgid "Cokama Tools"
+msgstr "Cokama Tools"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:52
+msgid "Overview"
+msgstr "Aperçu"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:53
+msgid "Open"
+msgstr "Ouvrir"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:54
+msgid "More free Cokama plugins by iWorks Ireland"
+msgstr "Plus de plugins Cokama gratuits par iWorks Ireland"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:55
+msgid "More free Cokama plugins by iWorks Ireland →"
+msgstr "Plus de plugins Cokama gratuits par iWorks Ireland →"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:56
+msgid "Rate this plugin"
+msgstr "Évaluer ce plugin"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:57
+#: vendor-prefixed/assets/js/iwt-core.js:265
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:265
+msgid "Good"
+msgstr "Bon"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:58
+#: vendor-prefixed/assets/js/iwt-core.js:260
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:260
+msgid "Recommended"
+msgstr "Recommandé"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:59
+#: vendor-prefixed/assets/js/iwt-core.js:255
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:255
+msgid "Critical"
+msgstr "Critique"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:60
+#: vendor-prefixed/assets/js/iwt-core.js:271
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:271
+msgid "Info"
+msgstr "Info"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:61
+#: vendor-prefixed/assets/js/iwt-core.js:94
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:94
+msgid "Why it matters"
+msgstr "Pourquoi c'est important"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:62
+#: vendor-prefixed/assets/js/iwt-core.js:102
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:102
+msgid "How to fix"
+msgstr "Comment corriger"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:63
+#: vendor-prefixed/assets/js/iwt-core.js:516
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:516
+msgid "Copy"
+msgstr "Copier"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:64
+#: vendor-prefixed/assets/js/iwt-core.js:514
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:514
+msgid "Copied"
+msgstr "Copié"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:65
+msgid "Copy report"
+msgstr "Copier le rapport"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:66
+msgid "Download report"
+msgstr "Télécharger le rapport"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:67
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:109
+#: vendor-prefixed/assets/js/iwt-core.js:396
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:396
+msgid "Run checks"
+msgstr "Lancer les vérifications"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:68
+#: vendor-prefixed/assets/js/iwt-core.js:362
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:362
+msgid "Running…"
+msgstr "En cours…"
+
+#. translators: 1: current check number, 2: total checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:70
+#: vendor-prefixed/assets/js/iwt-core.js:340
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:340
+msgid "Checking {current} of {total}…"
+msgstr "Vérification de l'{current} de l'{total}..."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:71
+msgid "Cancel"
+msgstr "Annuler"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:73
+msgid "Start"
+msgstr "Démarrer"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:74
+msgid "Cancelled"
+msgstr "Annulé"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:75
+msgid "Done"
+msgstr "Terminé"
+
+#. translators: {message}: error message
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:77
+msgid "Check failed: {message}"
+msgstr "La vérification a échoué : {message}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:78
+msgid "No Cokama Tools plugins are active yet."
+msgstr "Aucun plugin Cokama Tools n'est encore actif."
+
+#. translators: {version}: version number
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:80
+msgid "Version {version}"
+msgstr "Version {version}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:81
+msgid "Directory could not be read"
+msgstr "Impossible de lire le répertoire"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:82
+msgid "Looks like a backup folder that may not belong in production."
+msgstr ""
+"On dirait un dossier de sauvegarde qui n'appartient pas à la production."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:83
+msgid "Cache directory that can usually be rebuilt."
+msgstr "Cache répertoire qui peut généralement être reconstruit."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:84
+msgid "Version control metadata that should not ship to production."
+msgstr ""
+"Contrôler les métadonnées qui ne devraient pas être expédiées à la "
+"production."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:85
+msgid "Node.js dependencies folder, usually not needed on production."
+msgstr ""
+"Dossier des dépendances Node.js, habituellement pas nécessaire sur la "
+"production."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:86
+msgid "Log file that can grow large and may contain sensitive data."
+msgstr ""
+"Fichier journal qui peut croître en grande taille et peut contenir des "
+"données sensibles."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:87
+msgid "Archive file that may be leftover from a migration or backup."
+msgstr ""
+"Fichier d'archives qui peut être laissé à partir d'une migration ou de "
+"sauvegarde."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:88
+msgid "Large SQL dump that should not live in the web root."
+msgstr "Large dump SQL qui ne devrait pas vivre dans la racine web."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:89
+msgid "Progress"
+msgstr "Progression"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:90
+msgid "Check results"
+msgstr "Résultats des vérifications"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:91
+msgid "Health summary"
+msgstr "Résumé de santé"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:92
+msgid "Installed Cokama Tools plugins"
+msgstr "Plugins Cokama Tools installés"
+
+#. translators: {version}: version number
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:94
+msgid "v{version}"
+msgstr "v{version}"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:95
+msgid "Starting scan…"
+msgstr "Démarrage de l'analyse…"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:96
+msgid "Scanning…"
+msgstr "Analyse en cours…"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:97
+msgid "Scan complete"
+msgstr "Analyse terminée"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:98
+msgid "Scan again"
+msgstr "Relancer l'analyse"
+
+#. translators: {ago}: time since the scan finished
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:100
+msgid "Scan complete, {ago}"
+msgstr "Scanné, {ago}"
+
+#. translators: {count}: number of extra items
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:102
+#: vendor-prefixed/assets/js/iwt-core.js:150
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:150
+msgid "and {count} more"
+msgstr "et {count} plus"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:103
+msgid "Invalid nonce."
+msgstr "Nonce invalide."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:105
+msgid "No report data."
+msgstr "Aucune donnée de rapport."
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:106
+msgid "Cokama Tools styles could not be loaded; please reinstall the plugin"
+msgstr ""
+"Les styles Cokama Tools ne peuvent pas être chargés; veuillez réinstaller le"
+" plugin"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:107
+msgid "Run your first health check"
+msgstr "Faites votre premier bilan de santé"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:108
+msgid "Takes about 10 seconds and changes nothing on your site."
+msgstr "Cela prend environ 10 secondes et ne change rien sur votre site."
+
+#. translators: {count}: number of passed checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:111
+#: vendor-prefixed/assets/js/iwt-core.js:164
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:164
+msgid "Passed checks ({count})"
+msgstr "Vérifications réussies ({count})"
+
+#. translators: {count}: number of critical checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:113
+#: vendor-prefixed/assets/js/iwt-core.js:161
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:161
+msgid "Critical ({count})"
+msgstr "Critique ({count})"
+
+#. translators: {count}: number of recommended checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:115
+#: vendor-prefixed/assets/js/iwt-core.js:162
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:162
+msgid "Recommended ({count})"
+msgstr "Recommandé ({count})"
+
+#. translators: {count}: number of info checks
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:117
+#: vendor-prefixed/assets/js/iwt-core.js:163
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:163
+msgid "Info ({count})"
+msgstr "Informations ({count})"
+
+#: vendor-prefixed/cokama/tools-core/src/Strings.php:119
+msgid "A previous scan was interrupted. Resume where it left off?"
+msgstr "Un scan précédent a été interrompu. Tu sais où ça s'est arrêté ?"
+
+#: vendor-prefixed/assets/js/iwt-core.js:383
+#: vendor-prefixed/cokama/tools-core/assets/js/iwt-core.js:383
+msgid "Request failed"
+msgstr "La demande a échoué"
